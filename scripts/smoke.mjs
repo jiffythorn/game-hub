@@ -70,9 +70,20 @@ function staticChecks() {
   }
 
   // HUD announcements arrive with the accessibility pass, so a checkout from
-  // before it has bare HUDs: that is the tree's state, not a regression.
-  const liveHuds = hasLiveHuds();
-  if (!liveHuds) skip('HUD aria-live: games/snake.html announces nothing yet, HUD check skipped');
+  // before it has bare HUDs: that is the tree's state, not a regression. One
+  // compliant page (Sudoku shipped with one) is not the feature, but dropping
+  // the announcement from a page in a compliant tree still fails below.
+  const pages = new Map();
+  for (const slug of unique) {
+    const page = path.join(ROOT, 'games', `${slug}.html`);
+    if (existsSync(page)) pages.set(slug, readFileSync(page, 'utf8'));
+  }
+  const hudPages = [...pages.values()].filter((html) => html.includes('class="hud"'));
+  const liveHudPages = hudPages.filter((html) => html.includes('aria-live'));
+  const announcesHuds = liveHudPages.length * 2 > hudPages.length;
+  if (!announcesHuds) {
+    skip(`HUD aria-live: ${liveHudPages.length} of ${hudPages.length} HUD pages announce, HUD check skipped`);
+  }
 
   for (const slug of unique) {
     const page = path.join(ROOT, 'games', `${slug}.html`);
@@ -80,7 +91,7 @@ function staticChecks() {
       fail('index.html', `missing page ${slug}.html`);
       continue;
     }
-    const html = readFileSync(page, 'utf8');
+    const html = pages.get(slug);
     if (!existsSync(path.join(ROOT, 'downloads', `${slug}.zip`))) {
       fail(slug, 'no zip in downloads/');
     }
@@ -94,7 +105,7 @@ function staticChecks() {
     if (usesLayer && !html.includes('src="game-ui.js"')) fail(slug, 'uses the shared layer without loading it');
     if (!usesLayer && html.includes('src="game-ui.js"')) fail(slug, 'loads the shared layer but uses none of it');
     if (!html.includes(`href="../downloads/${slug}.zip"`)) fail(slug, 'no download button');
-    if (liveHuds && html.includes('class="hud"') && !html.includes('aria-live')) fail(slug, 'HUD has no aria-live');
+    if (announcesHuds && html.includes('class="hud"') && !html.includes('aria-live')) fail(slug, 'HUD has no aria-live');
     if (!html.includes('href="../help.html#game-')) fail(slug, 'help panel has no link to its help entry');
   }
 
@@ -533,11 +544,6 @@ async function checkPage(browser, slug, width, height, mobile, usesLayer) {
     session.close();
     await browser.send('Target.closeTarget', { targetId }).catch(() => {});
   }
-}
-
-function hasLiveHuds() {
-  const page = path.join(ROOT, 'games', 'snake.html');
-  return existsSync(page) && readFileSync(page, 'utf8').includes('aria-live');
 }
 
 function hasTabPause() {
