@@ -36,9 +36,9 @@
   </div>
 
   <div class="hud">
-    <div class="chip on">Score <b id="score">0</b></div>
-    <div class="chip">Best <b id="best">0</b></div>
-    <div class="chip">Pipes <b id="pipes">0</b></div>
+    <div class="chip on">Score <b aria-live="polite" id="score">0</b></div>
+    <div class="chip">Best <b aria-live="polite" id="best">0</b></div>
+    <div class="chip">Pipes <b aria-live="polite" id="pipes">0</b></div>
   </div>
 
   <div class="stage">
@@ -182,6 +182,7 @@
     reset();
     overlay.classList.remove('show');
     started = true;
+    $('pauseBtn').textContent = '⏸ Pause';
     flap();
   }
 

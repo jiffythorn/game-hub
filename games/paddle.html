@@ -36,10 +36,10 @@
   </div>
 
   <div class="hud">
-    <div class="chip on">You <b id="pScore">0</b></div>
-    <div class="chip">AI <b id="aiScore">0</b></div>
-    <div class="chip">Best win streak <b id="streak">0</b></div>
-    <div class="chip">Rally <b id="rally">0</b></div>
+    <div class="chip on">You <b aria-live="polite" id="pScore">0</b></div>
+    <div class="chip">AI <b aria-live="polite" id="aiScore">0</b></div>
+    <div class="chip">Best win streak <b aria-live="polite" id="streak">0</b></div>
+    <div class="chip">Rally <b aria-live="polite" id="rally">0</b></div>
   </div>
 
   <div class="stage">
@@ -231,6 +231,9 @@
     reset();
     overlay.classList.remove('show');
     started = true;
+    paused = false;
+    $('pauseBtn').textContent = '⏸ Pause';
+    draw();
   }
 
   function togglePause() {
@@ -302,6 +305,12 @@
     if (k === ' ') { if (!alive || !started) start(); else togglePause(); }
   });
   document.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+  // Alt-tabbing or opening another window never fires keyup, which used to
+  // leave the paddle sliding when the player came back.
+  function clearKeys() { keys = {}; }
+  window.addEventListener('blur', clearKeys);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearKeys(); });
 
   function loop(now) { step(now); raf = requestAnimationFrame(loop); }
 

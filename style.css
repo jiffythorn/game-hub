@@ -1260,8 +1260,8 @@ kbd {
 .bingo-lobby-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start; }
 .bingo-lobby-grid > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
-.bingo-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
-.bingo-field .bingo-select { padding: 5px 8px; font-size: 12.5px; }
+.bingo-field { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; min-width: 0; font-size: 13px; color: var(--muted); }
+.bingo-field .bingo-select { padding: 5px 8px; font-size: 12.5px; min-width: 0; max-width: 100%; }
 
 .bingo-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
 .bingo-check input { accent-color: var(--green); width: 15px; height: 15px; }
@@ -1303,11 +1303,11 @@ kbd {
 .chat-form { display: flex; gap: 8px; }
 .chat-form .bingo-input { flex: 1; padding: 8px 10px; font-size: 13px; }
 
-.ov-form { display: flex; flex-direction: column; gap: 10px; width: min(100%, 330px); }
-.ov-row { display: flex; gap: 8px; }
-.ov-row > * { flex: 1; }
+.ov-form { display: flex; flex-direction: column; gap: 10px; width: min(100%, 330px); min-width: 0; }
+.ov-row { display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.ov-row > * { flex: 1; min-width: 0; }
 .ov-sep { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; margin-top: 2px; }
-.ov-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 2px; }
+.ov-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 2px; min-width: 0; }
 .ov-note { min-height: 1.2em; margin: 0; color: var(--pink); font-size: 12.5px; }
 
 .page-thornlight .stage {
@@ -1496,6 +1496,8 @@ kbd {
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto !important; }
+  .card:hover .thumb { transform: none !important; }
 }
 
 /* ---------- terms / points notice ---------- */

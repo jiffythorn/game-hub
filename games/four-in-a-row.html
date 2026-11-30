@@ -35,10 +35,10 @@
   </div>
 
   <div class="hud">
-    <div class="chip on">Turn <b id="turn">Your turn</b></div>
-    <div class="chip"><span id="lbl1">You</span> <b id="w1">0</b></div>
-    <div class="chip"><span id="lbl2">AI</span> <b id="w2">0</b></div>
-    <div class="chip">Draws <b id="draws">0</b></div>
+    <div class="chip on">Turn <b aria-live="polite" id="turn">Your turn</b></div>
+    <div class="chip"><span id="lbl1">You</span> <b aria-live="polite" id="w1">0</b></div>
+    <div class="chip"><span id="lbl2">AI</span> <b aria-live="polite" id="w2">0</b></div>
+    <div class="chip">Draws <b aria-live="polite" id="draws">0</b></div>
     <div class="chip">Mode
       <select id="mode" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font:inherit;font-size:13px;margin-left:4px">
         <option value="ai">vs AI</option>
@@ -138,7 +138,7 @@
     return out;
   })();
 
-  let board, shown = [], turn, over, busy;
+  let board, shown = [], turn, over, busy, gameId = 0;
   let mode = 'ai', difficulty = 'normal';
   let record = JSON.parse(localStorage.getItem('gh.c4.record') || '{"w1":0,"w2":0,"d":0}');
   let overlayAction = () => {};
@@ -353,8 +353,11 @@
   function aiTurn() {
     busy = true;
     updateTurn();
+    // New-round / mode-change can happen while the AI is thinking. Without a
+    // generation check the stale timeout would drop a disc into the new board.
+    const forGame = gameId;
     setTimeout(() => {
-      if (over) {
+      if (over || forGame !== gameId) {
         busy = false;
         return;
       }
@@ -388,6 +391,7 @@
   }
 
   function newRound() {
+    gameId++;
     board = emptyBoard();
     shown = Array(ROWS * COLS).fill(-1);
     turn = P1;
@@ -432,9 +436,16 @@
 
   boardEl.addEventListener('pointerleave', clearHighlight);
   document.addEventListener('keydown', e => {
-    if (e.key.toLowerCase() === 'n') {
+    const k = e.key.toLowerCase();
+    if (k === 'n') {
       e.preventDefault();
       newRound();
+      return;
+    }
+    // Number keys 1-7 drop into that column — quicker than aiming on desktop.
+    if (/^[1-7]$/.test(k) && !over && !busy) {
+      e.preventDefault();
+      onColumn(+k - 1);
     }
   });
 

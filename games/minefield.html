@@ -36,10 +36,10 @@
   </div>
 
   <div class="hud">
-    <div class="chip">💣 Left <b id="mines">10</b></div>
-    <div class="chip on">⏱ Time <b id="time">0</b></div>
-    <div class="chip">✅ Cleared <b id="cleared">0/80</b></div>
-    <div class="chip">Won <b id="wins">0</b></div>
+    <div class="chip">💣 Left <b aria-live="polite" id="mines">10</b></div>
+    <div class="chip on">⏱ Time <b aria-live="polite" id="time">0</b></div>
+    <div class="chip">✅ Cleared <b aria-live="polite" id="cleared">0/80</b></div>
+    <div class="chip">Won <b aria-live="polite" id="wins">0</b></div>
     <div class="chip">Level
       <select id="level" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font:inherit;font-size:13px;margin-left:4px">
         <option value="easy">Easy 9×9 · 10</option>
@@ -122,7 +122,7 @@
   };
 
   let L, cells, opened, flags, dead, won, timer = null, secs = 0, started = false, flagMode = false;
-  let touchGuard = false, guardTimer = null;
+  let touchGuard = false, suppressClick = false, guardTimer = null;
 
   function sizeCells() {
     const stage = grid.parentElement;
@@ -175,7 +175,12 @@
       b.className = 'cell';
       b.dataset.i = i;
       let lp = null;
-      b.addEventListener('click', () => click(i));
+      b.addEventListener('click', () => {
+        // A long press already flagged this tile; the click it fires at the
+        // end of the gesture must not reveal (and blow up) it too.
+        if (suppressClick) { suppressClick = false; return; }
+        click(i);
+      });
       b.addEventListener('contextmenu', e => {
         e.preventDefault();
         if (touchGuard) return;
@@ -184,7 +189,8 @@
       b.addEventListener('touchstart', () => {
         touchGuard = true;
         clearTimeout(guardTimer);
-        lp = setTimeout(() => { toggleFlag(i); lp = null; }, 450);
+        suppressClick = false;
+        lp = setTimeout(() => { toggleFlag(i); lp = null; suppressClick = true; }, 450);
       }, {passive: true});
       const endTouch = () => {
         if (lp) { clearTimeout(lp); lp = null; }
@@ -244,6 +250,9 @@
 
   function toggleFlag(i) {
     if (dead || won || cells[i].open) return;
+    // Before the first reveal there are no mines on the board yet, so a flag
+    // would either be fake or block the first-click safety area.
+    if (!started) return;
     const c = cells[i];
     if (!c.flag && flags >= L.m) return;
     c.flag = !c.flag;
@@ -269,7 +278,10 @@
   }
 
   function checkWin() {
-    if (opened !== cells.length || dead) return;
+    // Flags are optional: the field is clear once every non-mine square is
+    // open. Requiring all 81 squares made a win impossible while any mine
+    // stayed flagged.
+    if (dead || opened !== cells.length - L.m) return;
     won = true;
     clearInterval(timer); timer = null;
     const w = +(localStorage.getItem(winKey) || 0) + 1;

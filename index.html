@@ -23,7 +23,7 @@
 </header>
 
 <section class="hero">
-  <span class="pill">🕹️ 16 classic arcade &amp; card games · 100% free</span>
+  <span class="pill">🕹️ 17 classic arcade, card &amp; puzzle games · 100% free</span>
   <h1>Play arcade &amp; card classics<br><span class="grad">right in your browser</span></h1>
   <p>No installs. No accounts. No ads. Hit play and you're gaming in under a second — or download the whole pack and play with zero internet, forever.</p>
   <div class="hero-actions">
@@ -31,7 +31,7 @@
     <a class="btn btn-green" href="downloads/game-hub-offline.zip" download>⬇ Download all games</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>16</b><span>Games</span></div>
+    <div class="stat"><b>17</b><span>Games</span></div>
     <div class="stat"><b>0</b><span>Installs</span></div>
     <div class="stat"><b>∞</b><span>Replays</span></div>
     <div class="stat"><b>100%</b><span>Free</span></div>
@@ -44,9 +44,19 @@
     <p>Works on desktop, phone and tablet · keyboard, mouse or touch</p>
   </div>
 
+  <div class="filter-bar" role="group" aria-label="Filter games by type">
+    <button class="filter-chip on" data-filter="all">All <span class="filter-n">17</span></button>
+    <button class="filter-chip" data-filter="arcade">🕹️ Arcade <span class="filter-n">7</span></button>
+    <button class="filter-chip" data-filter="puzzle">🧩 Puzzle <span class="filter-n">5</span></button>
+    <button class="filter-chip" data-filter="board">🔴 Board <span class="filter-n">3</span></button>
+    <button class="filter-chip" data-filter="cards">🃏 Cards <span class="filter-n">2</span></button>
+    <input class="search-input" id="gameSearch" type="search" placeholder="Search games, keys, features…" aria-label="Search games">
+    <span class="filter-count" id="filterCount">17 games</span>
+  </div>
+
   <div class="grid">
 
-    <article class="card">
+    <article class="card" data-cat="arcade">
       <div class="thumb t1"><span>🐍</span></div>
       <div class="body">
         <h3>Snake</h3>
@@ -59,7 +69,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="arcade">
       <div class="thumb t2"><span>🧱</span></div>
       <div class="body">
         <h3>Brick Breaker</h3>
@@ -72,7 +82,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="arcade">
       <div class="thumb t3"><span>🏓</span></div>
       <div class="body">
         <h3>Paddle Duel</h3>
@@ -85,7 +95,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="arcade">
       <div class="thumb t4"><span>🐤</span></div>
       <div class="body">
         <h3>Flappy</h3>
@@ -98,7 +108,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="puzzle">
       <div class="thumb t5"><span>🃏</span></div>
       <div class="body">
         <h3>Memory Match</h3>
@@ -111,7 +121,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="puzzle">
       <div class="thumb t6"><span>💣</span></div>
       <div class="body">
         <h3>Minefield</h3>
@@ -124,7 +134,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="puzzle">
       <div class="thumb t7"><span>🔢</span></div>
       <div class="body">
         <h3>2048 Merge</h3>
@@ -163,7 +173,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="arcade">
       <div class="thumb t9"><span>👾</span></div>
       <div class="body">
         <h3>Star Swarm</h3>
@@ -176,7 +186,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="board">
       <div class="thumb t10"><span>🔴</span></div>
       <div class="body">
         <h3>Four in a Row</h3>
@@ -189,7 +199,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="puzzle">
       <div class="thumb t11"><span>📦</span></div>
       <div class="body">
         <h3>Crate Pusher</h3>
@@ -202,7 +212,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="cards">
       <div class="thumb t13"><span>♠️</span></div>
       <div class="body">
         <h3>Blackjack</h3>
@@ -215,7 +225,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="board">
       <div class="thumb t12"><span>🎟️</span></div>
       <div class="body">
         <h3>Bingo</h3>
@@ -228,7 +238,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="board">
       <div class="thumb t15"><span>🎱</span></div>
       <div class="body">
         <h3>Bingo 2</h3>
@@ -241,7 +251,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="cards">
       <div class="thumb t16"><span>🎴</span></div>
       <div class="body">
         <h3>Chromaclash</h3>
@@ -254,7 +264,7 @@
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="arcade">
       <div class="thumb t14"><span>🪲</span></div>
       <div class="body">
         <h3>Thornlight</h3>
@@ -268,6 +278,8 @@
     </article>
 
   </div>
+
+  <p class="empty-note" id="noGames">No games match that filter — try another word or hit <b>All 17</b>.</p>
 
   <div class="dl-strip" id="guestbook" style="margin-top:32px">
     <div>
@@ -339,6 +351,48 @@
 <footer>
   Built with HTML, CSS and vanilla JavaScript · <a href="https://github.com/jiffythorn/game-hub" target="_blank" rel="noopener">Source on GitHub</a> · <a href="terms.html">Terms &amp; points notice</a> · MIT License
 </footer>
+
+
+<script>
+(() => {
+  const cards = Array.from(document.querySelectorAll('#games .card'));
+  const chips = Array.from(document.querySelectorAll('.filter-chip'));
+  const input = document.getElementById('gameSearch');
+  const count = document.getElementById('filterCount');
+  const empty = document.getElementById('noGames');
+  let cat = 'all';
+
+  // Counts come from the cards themselves so adding a game cannot stale them.
+  for (const chip of chips) {
+    const slot = chip.querySelector('.filter-n');
+    if (!slot) continue;
+    const want = chip.dataset.filter;
+    slot.textContent = String(cards.filter(c => want === 'all' || c.dataset.cat === want).length);
+  }
+
+  function apply() {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const card of cards) {
+      const hay = (card.textContent || '').toLowerCase();
+      const ok = (cat === 'all' || card.dataset.cat === cat) && (!q || hay.includes(q));
+      card.hidden = !ok;
+      if (ok) shown++;
+    }
+    count.textContent = shown + ' of ' + cards.length + ' games';
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    cat = chip.dataset.filter;
+    chips.forEach(c => c.classList.toggle('on', c === chip));
+    apply();
+  }));
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') { input.value = ''; apply(); } });
+  apply();
+})();
+</script>
 
 </body>
 </html>

@@ -36,10 +36,10 @@
   </div>
 
   <div class="hud">
-    <div class="chip on">Score <b id="score">0</b></div>
-    <div class="chip">Best <b id="best">0</b></div>
-    <div class="chip">Lines <b id="lines">0</b></div>
-    <div class="chip">Level <b id="level">1</b></div>
+    <div class="chip on">Score <b aria-live="polite" id="score">0</b></div>
+    <div class="chip">Best <b aria-live="polite" id="best">0</b></div>
+    <div class="chip">Lines <b aria-live="polite" id="lines">0</b></div>
+    <div class="chip">Level <b aria-live="polite" id="level">1</b></div>
     <div class="chip">Next <canvas id="next" width="80" height="52" aria-label="Next piece" style="display:block"></canvas></div>
   </div>
 
@@ -181,6 +181,7 @@
   function reset() {
     board = Array.from({length: ROWS}, emptyRow);
     bag = [];
+    pauseBtn.textContent = '⏸ Pause';
     score = 0;
     lines = 0;
     level = 1;
@@ -340,8 +341,13 @@
 
   function act(fn) {
     if (over) return;
-    if (!started || paused) {
+    if (!started) {
       play();
+      return;
+    }
+    if (paused) {
+      resume();
+      overlay.classList.remove('show');
       return;
     }
     fn();
