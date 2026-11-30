@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔢</text></svg>">
 <link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
 </head>
 <body>
 
@@ -126,8 +127,8 @@
   let newCells = [], mergedCells = [];
   let overlayAction = () => {};
 
-  best = +(localStorage.getItem('gh.2048.best') || 0);
-  bestTile = +(localStorage.getItem('gh.2048.tile') || 0);
+  best = GH.readNumber('gh.2048.best', 0);
+  bestTile = GH.readNumber('gh.2048.tile', 0);
 
   for (let i = 0; i < CELLS; i++) {
     const cell = document.createElement('div');

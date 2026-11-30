@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>">
 <link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
 </head>
 <body>
 
@@ -123,7 +124,7 @@
   function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 
   function showBest() {
-    const b = JSON.parse(localStorage.getItem(key()) || 'null');
+    const b = GH.readJSON(key(), null);
     $('best').textContent = b ? (b.time + ' · ' + b.moves + 'm') : '—';
   }
 
@@ -205,7 +206,7 @@
   function win() {
     running = false;
     clearInterval(timer);
-    const prev = JSON.parse(localStorage.getItem(key()) || 'null');
+    const prev = GH.readJSON(key(), null);
     const isBest = !prev || seconds < prev.time || (seconds === prev.time && moves < prev.moves);
     if (isBest) localStorage.setItem(key(), JSON.stringify({time: fmt(seconds), moves}));
     showBest();

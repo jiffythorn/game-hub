@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟪</text></svg>">
 <link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
 </head>
 <body>
 
@@ -137,7 +138,7 @@
   let dropAcc = 0, last = 0;
   let overlayAction = () => {};
 
-  best = +(localStorage.getItem('gh.blocks.best') || 0);
+  best = GH.readNumber('gh.blocks.best', 0);
 
   const emptyRow = () => Array(COLS).fill(null);
   const gravity = () => Math.max(85, 800 - (level - 1) * 65);
@@ -316,6 +317,9 @@
     reset();
     play();
   }
+
+  // Pause automatically when the tab loses focus.
+  if (window.GH) GH.onHidden(function () { if (started && !over && !paused) togglePause(); });
 
   function togglePause() {
     if (over) return;

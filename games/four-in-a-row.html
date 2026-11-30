@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔴</text></svg>">
 <link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
 </head>
 <body>
 
@@ -140,7 +141,8 @@
 
   let board, shown = [], turn, over, busy, gameId = 0;
   let mode = 'ai', difficulty = 'normal';
-  let record = JSON.parse(localStorage.getItem('gh.c4.record') || '{"w1":0,"w2":0,"d":0}');
+  let record = GH.readJSON('gh.c4.record', { w1: 0, w2: 0, d: 0 });
+  if (!record || typeof record !== 'object') record = { w1: 0, w2: 0, d: 0 };
   let overlayAction = () => {};
 
   for (let r = 0; r < ROWS; r++) {

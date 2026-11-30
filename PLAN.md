@@ -324,3 +324,155 @@ Visual verification must be done in Freebuff's Browser panel on the preview
   `.overlay`, `.controls-hint`; download button markup must match
   `<a class="btn btn-green btn-sm" href="../downloads/<name>.zip" download>⬇ Download</a>`
   so the offline builder can strip it.
+
+
+## Fresh-eyes pass: help, Sudoku, bug fixes (2026-11-30)
+
+Requested: review the whole hub as a new player, fix and simplify the games,
+add a help area (rules, tricks, tips), add a new game picked from what is
+popular online, and improve graphics and menus — all original, no
+copyrighted or trademarked material.
+
+### New game: Sudoku (`games/sudoku.html`)
+
+Chosen from browser-game popularity research (daily puzzle games are the most
+played category; Sudoku is a generic, public-domain grid puzzle with no
+branding to borrow). Every puzzle is generated in the browser: a randomised
+backtracking solution, then clue removal with a unique-solution check. Three
+levels (46 / 36 / 30 starting clues), pencil notes with bitmasks, peer-note
+clearing, three hints, undo, mistake counter, timer, per-level best times,
+autosave/resume and keyboard + touch input. All artwork is CSS.
+
+### Help area
+
+- `scripts/build_help.py` is the single source: a `HELP` table with goal,
+  rules, tips and controls for all 17 games.
+- It injects a collapsible `details.game-help` panel before `</main>` in every
+  game (idempotent, `game-help:start/end` markers) and generates `help.html`,
+  a hub with jump links and the same content.
+- It also inserts the missing `📖 Help` nav link in each game.
+- CSS for both lives in `style.css` so the offline single-file zips keep it.
+
+### Menu / index improvements
+
+- Category filter chips (Arcade / Puzzle / Board / Cards), a live search box,
+  a visible result count and an empty-state note.
+- 17-game count, new nav link, NEW badge on Sudoku.
+
+### Bugs fixed
+
+- **Minefield**: a win required all 81 squares to be open, so any flagged mine
+  made winning impossible — now counts non-mine squares only. Long-press on
+  touch flagged a tile and then the trailing click detonated it; the click is
+  now suppressed. Flagging before the first reveal is ignored (no mines exist
+  yet). Touch state is per-gesture instead of a global guard.
+- **Snake**: turns are queued (two buffered) so a fast double-turn cannot fold
+  the snake into itself; food is chosen from a list of free tiles instead of a
+  retry loop that could spin on a nearly full board; draw/place guards against
+  a full board; the Pause label resets on restart.
+- **Brick Breaker**: the ball kept flying behind the between-levels overlay and
+  could cost a life while the card was up; stepping now stops between levels.
+  Pause label resets on restart.
+- **Paddle Duel**: key state could stick after alt-tab (paddle kept sliding);
+  keys clear on blur and when the tab is hidden. Pause label resets.
+- **Block Drop**: Pause label resets on restart/reset; touching a control while
+  paused now resumes instead of silently doing nothing.
+- **Four in a Row**: a stale AI timeout could drop a disc into a freshly reset
+  board after a mode/round change — guarded with a game generation counter.
+  Number keys 1–7 now drop discs.
+
+### Verified
+
+- `node --check` on every extracted game script.
+- `python3 scripts/build_help.py`, `python3 scripts/build_downloads.py`.
+- Served locally; index filters, help hub and Sudoku loaded in the browser
+  preview (see the site's own `help.html` for the rules).
+
+### Conventions added
+
+- Help text lives only in `scripts/build_help.py`; never hand-edit a panel.
+- New cards need `data-cat` so the index filter keeps working.
+- Standalone zips rewrite `../help.html` to the published URL.
+
+## 30 November 2026 — follow-up queue pass
+
+Worked through `QUEUE.md` end to end.
+
+### Shared game layer (`games/game-ui.js`)
+
+14 game pages load one small script (3.9 KB, inlined into the standalone ZIPs by
+`scripts/build_downloads.py`); bingo-2, blackjack and chromaclash use none of it
+and do not load it:
+
+- `GH.readJSON` / `GH.readNumber` — guarded storage access, so a corrupted or
+  older value falls back instead of throwing on load.
+- `GH.onHidden(fn)` — auto-pause when the tab loses focus. Wired to Snake,
+  Paddle Duel, Brick Breaker, Flappy, Block Drop, Swarm, Thornlight and Bingo
+  (the caller stops; the player resumes manually).
+- Overlay focus — when an `.overlay` opens, focus moves to its first action and
+  returns to the previous element when it closes; Escape resumes a paused game.
+  HUD values carry `aria-live="polite"` on every page.
+
+### Queue items
+
+1. **Smoke harness** — `scripts/smoke.mjs`: static guards (cards → pages → zips,
+   help anchors, service-worker entries, manifest icons) plus a real Chrome pass
+   over every game at 390×844 (touch taps and swipes) and 1440×900: no console
+   errors, no overflow, help panels open without clipping, overlay focus, the
+   start/reset path, a HUD-change note, a reload with every save corrupted, an
+   offline load through the cache, and tab-hidden pause. First run caught
+   `GH.sfx.mount is not a function`.
+2. **Saved-data hardening** — done above; blackjack already validated its
+   numbers and was left alone.
+3. **Mobile playability** — the harness taps and swipes every game at phone
+   width and asserts that the playable DOM moves. It proves a state change for
+   11 games; for memory, minefield, chromaclash and thornlight the page updates
+   itself so the tap's own effect cannot be isolated, and for crate-pusher and
+   blackjack only the start press changes observable state. Canvas games show
+   that touch drives the game, not that a specific paddle/player position
+   changed. All of this is listed as partial in `QUEUE.md`.
+4. **Bingo 2 drift** — `bingo-2/` is canonical (tests, CI). `games/bingo-2.html`
+   and the root `bingo-2.css` are now generated by `scripts/build_bingo2.py`,
+   which brought the site copy up to date (per-bot skill pickers etc.).
+5. **Tab pause + reduced motion** — see above; the reduce-motion block also
+   drops transforms and smooth scrolling.
+6. **Accessibility** — HUD `aria-live`, overlay focus, Escape-to-resume.
+7. **Discoverability** — index filter counts are computed from the cards,
+   Bingo/Bingo 2 moved to Board (Arcade 7 · Puzzle 5 · Board 3 · Cards 2), each
+   help panel links to its `help.html#game-*` entry and three neighbour games.
+8. **Offline install** — `manifest.webmanifest`, `icon.svg`,
+   `icon-maskable.svg` and a runtime-cache `sw.js`: pages are cached as they are
+   visited, with no precache list and no build-time stamping.
+9. **Sound** — added, then removed in the simplification pass below: the cues
+   keyed off overlay titles and fired on the wrong events.
+
+### 30 November 2026 — simplification pass
+
+Cut what the checks did not use, after the queue pass had added it:
+
+- **Sound removed.** The win/lose cue matched `/level/` on overlay titles (a
+  level-up played the victory chime) and the score watcher fired on resets. The
+  engine was 129 of the layer's 330 lines.
+- **Service worker reduced to a runtime cache.** The precache listed 25 files
+  (689 KiB fetched on a first visit) and its cache name came from a hash that
+  `build_downloads.py` wrote back into `sw.js`; editing CSS without a rebuild
+  would have served stale styles forever. Now it caches what is visited.
+- **Layer cut from 330 to 119 lines** (10.5 KB to 3.9 KB): saves, tab pause and
+  overlay focus only. `readText`, `writeJSON`, `registerWorker` and the sound
+  API had no callers and are gone.
+- **Three pages dropped the layer**: bingo-2, blackjack and chromaclash used
+  nothing from it. The smoke test now fails both directions: a page that uses
+  `GH.*` without loading the file, and a page that loads it and uses nothing.
+- **Bingo 2 generator**: no longer injects the layer into the generated page.
+
+Rebuilt zips (snake 18.3 KB → 16.4 KB) and the offline bundle; `node
+scripts/smoke.mjs` passes, including the offline reload through the new worker.
+
+### Not verified
+
+- Tab-hidden pause is exercised by faking `visibilitychange` (this Chrome has no
+  CDP visibility override); real background-tab behaviour was not observed.
+- IOS/Safari and real phones were not tested; only emulated viewports.
+- Touch proof is limited by what the DOM exposes; the harness prints which
+  games are proven, self-updating, or start-press-only rather than pretending
+  they are equivalent.

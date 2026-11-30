@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#07130f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
 <link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
 </head>
 <body>
 
@@ -305,6 +306,9 @@
     newGame();
     play();
   }
+
+  // Pause automatically when the tab loses focus.
+  if (window.GH) GH.onHidden(function () { if (started && !over && !paused) togglePause(); });
 
   function togglePause() {
     if (over) return;

@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏓</text></svg>">
 <link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
 </head>
 <body>
 
@@ -111,7 +112,7 @@
   const WIN = 7, PH = 88, PW = 13;
   let you, ai, ball, pScore, aiScore, rally, alive, paused, started, streak, bestStreak, keys = {}, raf, serveTimer;
 
-  bestStreak = +(localStorage.getItem('gh.paddle.streak') || 0);
+  bestStreak = GH.readNumber('gh.paddle.streak', 0);
   $('streak').textContent = bestStreak;
 
   function reset() {
@@ -235,6 +236,9 @@
     $('pauseBtn').textContent = '⏸ Pause';
     draw();
   }
+
+  // Pause automatically when the tab loses focus.
+  if (window.GH) GH.onHidden(function () { if (started && alive && !paused) togglePause(); });
 
   function togglePause() {
     if (!alive || !started) return;

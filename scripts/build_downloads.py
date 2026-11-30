@@ -27,6 +27,15 @@ EXCLUDE_FILES = {".DS_Store"}
 
 
 CSS_LINK = re.compile(r'<link rel="stylesheet" href="\.\./([^"]+\.css)"\s*/?>')
+JS_LINK = re.compile(r'<script src="game-ui\.js"></script>')
+
+
+def inline_js(html: str) -> str:
+    """The ZIPs hold one file, so the shared game layer ships inline."""
+    if not JS_LINK.search(html):
+        return html
+    source = (ROOT / "games" / "game-ui.js").read_text(encoding="utf-8")
+    return JS_LINK.sub(lambda _match: f"<script>\n{source}\n</script>", html)
 
 
 def inline_css(html: str, css: dict[str, str]) -> str:
@@ -108,7 +117,7 @@ def build_game_zips() -> None:
             if not path.is_file():
                 raise RuntimeError(f"{page.name} links missing stylesheet {sheet}")
             css.setdefault(sheet, path.read_text(encoding="utf-8"))
-        html = make_standalone(inline_css(html, css), name)
+        html = make_standalone(inline_js(inline_css(html, css)), name)
         write_zip(OUT / f"{name}.zip", [("index.html", html)])
 
 

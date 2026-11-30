@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
 <link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
 </head>
 <body>
 
@@ -216,7 +217,8 @@
   let overlayAction = () => {};
 
   try {
-    best = JSON.parse(localStorage.getItem('gh.cratepusher.best') || '{}') || {};
+    best = GH.readJSON('gh.cratepusher.best', {});
+    if (!best || typeof best !== 'object') best = {};
   } catch (err) {
     best = {};
   }
@@ -746,7 +748,7 @@
     step(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
   }, {passive: true});
 
-  const saved = +(localStorage.getItem('gh.cratepusher.level') || 0);
+  const saved = GH.readNumber('gh.cratepusher.level', 0);
   loadLevel(Number.isFinite(saved) ? saved : 0);
   ask('📦', 'Ready?', 'Move with the arrow keys, WASD or swipe. Walk into a crate to push it onto a glowing target. You cannot pull crates back.', '▶ Start game', () => {});
 })();

@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💣</text></svg>">
 <link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
 </head>
 <body>
 
@@ -165,7 +166,7 @@
     $('time').textContent = 0;
     $('mines').textContent = L.m;
     $('cleared').textContent = '0/' + total;
-    $('wins').textContent = localStorage.getItem(winKey) || 0;
+    $('wins').textContent = GH.readNumber(winKey, 0);
 
     grid.style.gridTemplateColumns = `repeat(${L.c}, var(--cs))`;
     grid.innerHTML = '';
@@ -284,7 +285,7 @@
     if (dead || opened !== cells.length - L.m) return;
     won = true;
     clearInterval(timer); timer = null;
-    const w = +(localStorage.getItem(winKey) || 0) + 1;
+    const w = GH.readNumber(winKey, 0) + 1;
     localStorage.setItem(winKey, w);
     $('wins').textContent = w;
     cells.forEach((c, k) => { if (c.mine) { grid.children[k].textContent = '🚩'; } });

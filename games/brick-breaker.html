@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>">
 <link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
 </head>
 <body>
 
@@ -113,7 +114,7 @@
 
   let paddle, ball, bricks, score, best, lives, level, alive, paused, started, launched, betweenLevels, raf, brickCount, serveAt;
 
-  best = +(localStorage.getItem('gh.brickbreaker.best') || 0);
+  best = GH.readNumber('gh.brickbreaker.best', 0);
   $('best').textContent = best;
 
   function reset() {
@@ -245,6 +246,9 @@
     $('pauseBtn').textContent = '⏸ Pause';
     draw();
   }
+
+  // Pause automatically when the tab loses focus.
+  if (window.GH) GH.onHidden(function () { if (started && alive && !paused) togglePause(); });
 
   function togglePause() {
     if (!alive || !started) return;

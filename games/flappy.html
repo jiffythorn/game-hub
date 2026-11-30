@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐤</text></svg>">
 <link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
 </head>
 <body>
 
@@ -109,7 +110,7 @@
   const GRAV = 0.42, FLAP = -7.6, GAP = 158, PIPE_W = 68, SPACING = 210;
   let bird, pipes, score, best, alive, paused, started, raf, groundX;
 
-  best = +(localStorage.getItem('gh.flappy.best') || 0);
+  best = GH.readNumber('gh.flappy.best', 0);
   $('best').textContent = best;
 
   function reset() {
@@ -185,6 +186,9 @@
     $('pauseBtn').textContent = '⏸ Pause';
     flap();
   }
+
+  // Pause automatically when the tab loses focus.
+  if (window.GH) GH.onHidden(function () { if (started && alive && !paused) togglePause(); });
 
   function togglePause() {
     if (!alive || !started) return;

@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
 <link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
 </head>
 <body>
 
@@ -1503,6 +1504,10 @@
       S.paused = !S.paused;
       if (!S.paused) S.nextCallAt = Date.now() + 700;
       render();
+    });
+    // Stop the caller when the tab loses focus.
+    if (window.GH) GH.onHidden(() => {
+      if (!S.paused && !$('pauseBtn').hidden) $('pauseBtn').click();
     });
     $('menuBtn').addEventListener('click', leaveRoom);
     $('leaveBtn').addEventListener('click', leaveRoom);

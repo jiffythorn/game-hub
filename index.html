@@ -6,6 +6,7 @@
 <title>Game Hub — Play Arcade Games Online &amp; Download Free</title>
 <meta name="description" content="Play classic arcade and card games free in your browser: Snake, Brick Breaker, Paddle Duel, Flappy, Memory, Minefield, 2048, Block Drop, Star Swarm, Four in a Row, Crate Pusher, Blackjack, Bingo, Bingo 2, Chromaclash, Thornlight and Sudoku. No install, no ads. Download any game to play offline.">
 <meta name="theme-color" content="#0a0d14">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -392,6 +393,10 @@
   input.addEventListener('keydown', e => { if (e.key === 'Escape') { input.value = ''; apply(); } });
   apply();
 })();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 </script>
 
 </body>
