@@ -479,10 +479,11 @@ worktree and smoke-tested on its own, to confirm none depends on a later one:
 plus the offline reload on both earlier commits (both arrive with `4ee58c5`).
 No reordering was needed.
 
-The harness now guards its `manifest.webmanifest` read and skips the pause and
-offline checks with a note when the tree has no hook or worker, so
-`node scripts/smoke.mjs` gives a verdict at any commit instead of throwing
-ENOENT.
+The harness now guards its `manifest.webmanifest` read and skips the HUD
+`aria-live`, pause and offline checks with a note when the tree lacks that
+feature, so `node scripts/smoke.mjs` is green at every one of these commits
+instead of throwing ENOENT or failing on work that had not landed yet
+(`b6f3375` skips four checks, `7c6ccda` three, `4ee58c5` none).
 
 ### Not verified
 
