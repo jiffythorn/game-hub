@@ -551,6 +551,18 @@ function hasTabPause() {
   return existsSync(page) && readFileSync(page, 'utf8').includes('GH.onHidden');
 }
 
+function hasClockPause() {
+  const page = path.join(ROOT, 'games', 'sudoku.html');
+  return existsSync(page) && readFileSync(page, 'utf8').includes('GH.onHidden');
+}
+
+/* The timed games: how to get each clock counting. */
+const CLOCKED = [
+  ['sudoku', `document.querySelector('.sd-cell:not(.given)').click(); document.querySelector('.sd-num').click()`],
+  ['minefield', `document.querySelector('#grid .cell').click()`],
+  ['memory', `document.querySelector('#startBtn').click(); document.querySelector('#grid .mem-card').click()`],
+];
+
 function hasServiceWorker() {
   const index = path.join(ROOT, 'index.html');
   return (
@@ -593,6 +605,57 @@ async function pauseCheck(browser) {
   } finally {
     session.close();
     await browser.send('Target.closeTarget', { targetId }).catch(() => {});
+  }
+}
+
+async function setTabHidden(session, hidden) {
+  try {
+    await session.send('Emulation.setPageVisibilityOverride', { visibility: hidden ? 'hidden' : 'visible' });
+  } catch {
+    await evaluate(
+      session,
+      `(() => {
+        Object.defineProperty(document, 'hidden', { configurable: true, get: () => ${hidden} });
+        Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => '${hidden ? 'hidden' : 'visible'}' });
+        document.dispatchEvent(new Event('visibilitychange'));
+        return true;
+      })()`
+    );
+  }
+}
+
+/* A hidden tab must not cost the player time: the clock has to stop with the
+   tab and start again when it is shown. */
+async function clockPauseCheck(browser) {
+  if (!hasClockPause()) {
+    skip('clock pause: games/sudoku.html pauses no clock in this tree');
+    return;
+  }
+  const read = `(document.getElementById('time') || {}).textContent || ''`;
+  for (const [slug, start] of CLOCKED) {
+    const { session, targetId } = await newPage(browser, 1280, 800, false);
+    try {
+      await load(session, `${ORIGIN}/games/${slug}.html`);
+      await evaluate(session, start);
+      const atStart = await evaluate(session, read);
+      await sleep(1500);
+      const before = await evaluate(session, read);
+      if (before === atStart) fail('clock pause', `${slug}: clock never started (stuck at "${atStart}")`);
+      await setTabHidden(session, true);
+      await sleep(1700);
+      const whileHidden = await evaluate(session, read);
+      await setTabHidden(session, false);
+      await sleep(1500);
+      const resumed = await evaluate(session, read);
+      if (whileHidden !== before) fail('clock pause', `${slug}: clock kept running while hidden (${before} → ${whileHidden})`);
+      if (resumed === whileHidden) fail('clock pause', `${slug}: clock did not restart when shown (stuck at ${whileHidden})`);
+      else note(`clock pause: ${slug} ${before} while hidden ${whileHidden} → ${resumed} once shown`);
+    } catch (err) {
+      fail('clock pause', `${slug}: ${String(err).slice(0, 160)}`);
+    } finally {
+      session.close();
+      await browser.send('Target.closeTarget', { targetId }).catch(() => {});
+    }
   }
 }
 
@@ -657,6 +720,7 @@ async function browserChecks() {
     }
     console.log('');
     await pauseCheck(browser);
+    await clockPauseCheck(browser);
     await offlineCheck(browser);
   } finally {
     browser.close();

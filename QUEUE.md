@@ -29,7 +29,7 @@ Working queue from the review pass. `[x]` = done and verified, `[~]` = partial
 ## 5. Pause on hidden tab + reduced motion
 - [x] Auto-pause when the tab is hidden for Snake, Paddle, Brick Breaker, Flappy, Block Drop, Swarm, Thornlight, Bingo
 - [x] `prefers-reduced-motion` also drops hover transforms and smooth scrolling
-- [~] Turn-based timers (Sudoku, Minefield, Memory) still count wall-clock time; seen by design not change
+- [x] Sudoku, Minefield and Memory stop their clock while the tab is hidden and resume it when shown, so a backgrounded tab cannot cost a best time; Minefield's "New game" also goes through one `stopClock()` (it used to clear the interval and keep the id, so its clock never ticked again)
 
 ## 6. Accessibility pass
 - [x] `aria-live="polite"` on HUD values (all 17)

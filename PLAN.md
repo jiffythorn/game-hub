@@ -488,6 +488,21 @@ counts the pages that announce rather than trusting one of them, so `b6f3375`'s
 7 of 17 HUD pages is a skip, while stripping `aria-live` from one page of a
 compliant tree still fails.
 
+### 30 November 2026 — the timed games stop with the tab
+
+Sudoku, Minefield and Memory counted wall-clock time, so backgrounding the tab
+quietly wrecked a best time. All three now stop their interval on
+`visibilitychange` and start it again when the page is shown, through the same
+`GH.onHidden` hook the action games use; Sudoku still saves on hide. Minefield's
+"New game" was clearing its interval and keeping the id, so its clock never
+ticked again after a mid-game reset — that now goes through one `stopClock()`.
+
+`scripts/smoke.mjs` gained a clock check: each of the three is started, its
+`#time` must advance, hold still while the tab is hidden, and advance again once
+shown. Stubbing Sudoku's hook makes it fail (`0:01 → 0:03` while hidden), so the
+check is not vacuous. The visibility change is synthetic in this Chrome, as for
+the tab-pause check, so this is still not a real device test.
+
 ### Not verified
 
 - Tab-hidden pause is exercised by faking `visibilitychange` (this Chrome has no

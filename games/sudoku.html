@@ -147,6 +147,7 @@
   let notesMode = false, solved = false, difficulty = 'medium';
   let history = [];
   let valEls = [], noteEls = [], cells = [];
+  let clockWasRunning = false;
 
   /* ---------- puzzle generation ---------- */
   const shuffle = arr => {
@@ -390,6 +391,14 @@
   function stopClock() {
     clearInterval(timer);
     timer = null;
+    clockWasRunning = false;
+  }
+
+  /* Hiding the tab must not cost a best time: the clock stops with the tab. */
+  function pauseClock() {
+    if (!timer) return;
+    stopClock();
+    clockWasRunning = true;
   }
 
   function pushHistory(i) {
@@ -586,7 +595,15 @@
   });
 
   window.addEventListener('beforeunload', saveGame);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); });
+  GH.onHidden(pauseClock);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      saveGame();
+    } else if (clockWasRunning && !solved) {
+      clockWasRunning = false;
+      startClock();
+    }
+  });
 
   /* ---------- boot ---------- */
   buildBoard();
