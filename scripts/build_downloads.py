@@ -46,8 +46,9 @@ def make_standalone(html: str, name: str) -> str:
     html = html.replace('href="../index.html#games"', 'href="#"')
     html = html.replace('href="../index.html#download"', 'href="#"')
     html = html.replace('href="../index.html"', 'href="#"')
-    # The standalone copy has no sibling pages; point the terms and guestbook
-    # links at the published site instead of leaving them to 404.
+    # The standalone copy has no sibling pages; point the help, terms and
+    # guestbook links at the published site instead of leaving them to 404.
+    html = html.replace('href="../help.html"', f'href="{SITE_URL}/help.html"')
     html = html.replace('href="../terms.html', f'href="{SITE_URL}/terms.html')
     html = html.replace('href="../chat.html"', f'href="{SITE_URL}/chat.html"')
     html = re.sub(

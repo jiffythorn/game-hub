@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Play — Rules, Tips &amp; Tricks for Every Game | Game Hub</title>
+<meta name="description" content="Rules, controls, tips and tricks for all 17 Game Hub games: Snake, Brick Breaker, Paddle Duel, Flappy, Memory, Minefield, 2048, Block Drop, Star Swarm, Four in a Row, Crate Pusher, Blackjack, Bingo, Bingo 2, Chromaclash, Thornlight and Sudoku.">
+<meta name="theme-color" content="#0a0d14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html"><span class="logo">🎮</span> Game Hub</a>
+  <div class="spacer"></div>
+  <a class="link hide-sm" href="index.html#games">Games</a>
+  <a class="link hide-sm" href="help.html">📖 Help</a>
+  <a class="link hide-sm" href="chat.html">💬 Guestbook</a>
+  <a class="link hide-sm" href="https://github.com/jiffythorn/game-hub" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn btn-primary btn-sm" href="index.html#games">Play now</a>
+</header>
+
+<main class="help-page">
+  <div class="section-head">
+    <h1 style="margin:0;font-size:clamp(26px,4vw,36px);letter-spacing:-.7px">How to play</h1>
+    <a class="btn btn-ghost btn-sm" href="index.html#games">← All games</a>
+  </div>
+  <p style="color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 22px;max-width:680px">
+    Every game on Game Hub, with its goal, rules, controls and the tips that actually
+    help. Each game page also carries its own copy of this panel, so you can read it
+    without leaving the board.
+  </p>
+
+  <nav class="help-jump" aria-label="Jump to a game">
+      <a href="#game-snake">🐍 Snake</a>
+      <a href="#game-brick-breaker">🧱 Brick Breaker</a>
+      <a href="#game-paddle">🏓 Paddle Duel</a>
+      <a href="#game-flappy">🐤 Flappy</a>
+      <a href="#game-memory">🃏 Memory Match</a>
+      <a href="#game-minefield">💣 Minefield</a>
+      <a href="#game-2048">🔢 2048 Merge</a>
+      <a href="#game-blocks">🟪 Block Drop</a>
+      <a href="#game-swarm">👾 Star Swarm</a>
+      <a href="#game-four-in-a-row">🔴 Four in a Row</a>
+      <a href="#game-crate-pusher">📦 Crate Pusher</a>
+      <a href="#game-blackjack">♠️ Blackjack</a>
+      <a href="#game-bingo">🎟️ Bingo</a>
+      <a href="#game-bingo-2">🎱 Bingo 2</a>
+      <a href="#game-chromaclash">🎴 Chromaclash</a>
+      <a href="#game-thornlight">🪲 Thornlight</a>
+      <a href="#game-sudoku">🔳 Sudoku</a>
+  </nav>
+
+    <article class="help-card" id="game-snake">
+      <div class="help-card-head">
+        <span class="ico">🐍</span>
+        <h2>Snake</h2>
+        <span class="tag">Arcade</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/snake.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Eat every apple that appears and grow as long as you can without hitting a wall or your own tail.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>Each apple is worth <b>10 points</b> and adds one segment to your tail.</li>
+            <li>The board speeds up one step every <b>five apples</b> (each 50 points), up to level 9.</li>
+            <li>Running into a wall or any part of your own body ends the run.</li>
+            <li>Your best score is saved in this browser, and the run starts again from three segments.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Pick a route that keeps the tail away from the middle — loops around the edge are safer.</li>
+            <li>Turn early, not at the last moment: the snake keeps moving while you decide.</li>
+            <li>Two quick turns are buffered, so an L-shaped dodge will not fold you back into yourself.</li>
+            <li>When the board gets fast, slow your inputs down rather than tapping more.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Arrows or WASD to steer · Space to pause · swipe on touch screens</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-brick-breaker">
+      <div class="help-card-head">
+        <span class="ico">🧱</span>
+        <h2>Brick Breaker</h2>
+        <span class="tag">Arcade</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/brick-breaker.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Clear every brick on the board with the ball before you run out of lives.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>You start with <b>three lives</b>; letting the ball fall past the paddle costs one.</li>
+            <li>Every brick is worth points, and each cleared level adds rows and speed.</li>
+            <li>The paddle gets narrower as the levels climb, and some top-row bricks take two hits.</li>
+            <li>Score is kept locally and your best run is shown in the HUD.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Hit the ball with the edge of the paddle to send it out at a steep angle.</li>
+            <li>Aim for the gaps at the side of the wall to get the ball above the bricks.</li>
+            <li>Bounce the ball off the top wall to reach the last bricks in a row.</li>
+            <li>Keep the paddle moving before the ball arrives — do not wait under it.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Mouse or finger to move · arrow keys · Space to launch and pause</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-paddle">
+      <div class="help-card-head">
+        <span class="ico">🏓</span>
+        <h2>Paddle Duel</h2>
+        <span class="tag">Arcade</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/paddle.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Win a first-to-seven rally against the computer on a neon table.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>The first player to <b>7 points</b> takes the match.</li>
+            <li>The ball speeds up with every paddle hit and resets between points.</li>
+            <li>The AI tracks the ball more accurately as the score climbs.</li>
+            <li>Consecutive match wins build a streak, and the best streak is saved.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Aim with the paddle's edge: the further from centre you hit, the sharper the angle.</li>
+            <li>Serve returns down the middle are easy to read — vary your placement.</li>
+            <li>Watch the ball, not the AI paddle; the ball's angle tells you where to be.</li>
+            <li>At match point, play safe: a slow straight return beats a risky corner.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>W/S or ↑↓ · mouse or touch · Space to pause</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-flappy">
+      <div class="help-card-head">
+        <span class="ico">🐤</span>
+        <h2>Flappy</h2>
+        <span class="tag">Arcade</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/flappy.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Fly through as many pipe gaps as you can with a single button.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>Every tap gives one upward flap; gravity does the rest.</li>
+            <li>Touching a pipe, the ground or the ceiling ends the run.</li>
+            <li>Each pipe passed is one point, and the game speeds up as you score.</li>
+            <li>Your best flight is saved in this browser.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Tap in short, even bursts — spamming flaps makes the bird climb too steeply.</li>
+            <li>Line up with the middle of the gap early and only correct once.</li>
+            <li>Look at the next pipe, not the one you are passing.</li>
+            <li>When the pipes speed up, aim slightly higher than the gap centre.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Space, ↑, click or tap to flap · P to pause</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-memory">
+      <div class="help-card-head">
+        <span class="ico">🃏</span>
+        <h2>Memory Match</h2>
+        <span class="tag">Puzzle</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/memory.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Flip cards two at a time and find every matching pair in as few moves and as little time as possible.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>Two matching cards stay face-up; a missed pair flips back after a moment.</li>
+            <li>The board comes in <b>4×4</b>, <b>6×6</b> and <b>8×8</b> sizes.</li>
+            <li>The clock starts on your first flip and stops when the board is clear.</li>
+            <li>Best time and move count are saved separately for each board size.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Work in a fixed pattern — left to right, row by row — so you never lose your place.</li>
+            <li>Say the position of a card out loud (or tap it twice) to help it stick.</li>
+            <li>On big boards, clear one corner completely before moving on.</li>
+            <li>A wrong pair is information: remember both cards for later.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Click or tap a card · N for a new board</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-minefield">
+      <div class="help-card-head">
+        <span class="ico">💣</span>
+        <h2>Minefield</h2>
+        <span class="tag">Puzzle</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/minefield.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Open every safe square without detonating a mine.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>A number tells you how many mines touch that square, including diagonals.</li>
+            <li>Your first reveal is always safe: mines are placed after it and never next to it.</li>
+            <li>Flag suspected mines so you do not click them by accident.</li>
+            <li>The field is won when every non-mine square is open; flags are optional.</li>
+            <li>Three levels: 9×9 with 10 mines, 16×16 with 40, and 24×16 with 99.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Start in a corner or edge — fewer neighbours means easier counting.</li>
+            <li>If a number already has that many flags around it, every other neighbour is safe.</li>
+            <li>If a number has exactly as many hidden neighbours left as its value, they are all mines.</li>
+            <li>On touch screens, press and hold a square to flag it (or turn on Flag mode).</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Click to open · right-click or long-press to flag · F toggles flag mode</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-2048">
+      <div class="help-card-head">
+        <span class="ico">🔢</span>
+        <h2>2048 Merge</h2>
+        <span class="tag">Puzzle</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/2048.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Slide the grid, merge equal tiles and build the 2048 tile.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>All tiles slide as far as they can in the chosen direction.</li>
+            <li>Two equal tiles that collide merge into one tile worth double.</li>
+            <li>Every move that changes the board spawns a new 2 or 4.</li>
+            <li>Each tile can only merge once per move.</li>
+            <li>You win at 2048 and can keep going for 4096 and beyond.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Pick one corner and keep your biggest tile there for the whole game.</li>
+            <li>Only use two directions most of the time — usually down and left.</li>
+            <li>Build a tidy row along the bottom and never break it up.</li>
+            <li>Merge small tiles early; a board full of 2s has nowhere to move.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Arrows or WASD · swipe on mobile · Z undo · N new game</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-blocks">
+      <div class="help-card-head">
+        <span class="ico">🟪</span>
+        <h2>Block Drop</h2>
+        <span class="tag">Arcade</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/blocks.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Stack falling pieces and clear full rows before the stack reaches the top.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>Seven piece shapes arrive in a shuffled bag, so you never wait too long for one.</li>
+            <li>A row clears when every column in it is filled.</li>
+            <li>Clearing 1, 2, 3 or 4 rows at once scores 100 / 300 / 500 / 800 times the level.</li>
+            <li>Every ten rows raises the level and speeds up gravity.</li>
+            <li>A ghost outline shows where the current piece will land.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Keep the stack flat — flat tops leave room for every shape.</li>
+            <li>Save a long 4-wide gap on one side for the straight piece.</li>
+            <li>Hard drop with Space when the piece is already placed; it scores extra.</li>
+            <li>Look at the Next preview before choosing where the current piece goes.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>←→ move · ↑/W rotate · ↓ soft drop · Space hard drop · P pause · R restart</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-swarm">
+      <div class="help-card-head">
+        <span class="ico">👾</span>
+        <h2>Star Swarm</h2>
+        <span class="tag">Arcade</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/swarm.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Hold the line against wave after wave of marching aliens.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>You have three lives and a row of destructible bunkers for cover.</li>
+            <li>Aliens march sideways and step down each time they hit an edge.</li>
+            <li>The swarm speeds up as its numbers thin out.</li>
+            <li>Clearing every alien starts the next, faster wave.</li>
+            <li>Your best score is saved in this browser.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Clear the lowest aliens first — they are closest to your line.</li>
+            <li>Shoot through gaps in the bunkers rather than destroying them yourself.</li>
+            <li>Keep moving: a still ship is an easy target for the swarm's return fire.</li>
+            <li>At the end of a wave, the last alien moves fastest — lead your shots.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>←→ or A/D to move · Space to fire · P to pause</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-four-in-a-row">
+      <div class="help-card-head">
+        <span class="ico">🔴</span>
+        <h2>Four in a Row</h2>
+        <span class="tag">Board</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/four-in-a-row.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Drop discs into the columns and line up four of your colour before your opponent does.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>Discs fall to the lowest free square in the chosen column.</li>
+            <li>Four in a row wins — horizontally, vertically or diagonally.</li>
+            <li>A full board with no line is a draw.</li>
+            <li>Play against the computer at Easy, Normal or Hard, or pass the keyboard for two players.</li>
+            <li>Wins and draws are counted while the page stays open.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>The centre column is the strongest opening: it sits in the most lines.</li>
+            <li>Always check your opponent's threats before building your own.</li>
+            <li>Look for double threats — two winning squares at once cannot both be blocked.</li>
+            <li>On Hard the AI searches several moves ahead, so avoid leaving open three-in-a-rows.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Click a column · number keys 1–7 · N for a new round</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-crate-pusher">
+      <div class="help-card-head">
+        <span class="ico">📦</span>
+        <h2>Crate Pusher</h2>
+        <span class="tag">Puzzle</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/crate-pusher.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Push every crate onto a marked target without getting stuck.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>You can walk in four directions and push one crate at a time.</li>
+            <li>You cannot pull crates, so a crate against a wall or in a corner is often stuck.</li>
+            <li>Crates can only be pushed into empty floor squares.</li>
+            <li>Every level is solved when all crates sit on targets.</li>
+            <li>Eight original levels, with undo and a hint when you need one.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Plan the order of the crates: the last one is usually the hardest to place.</li>
+            <li>Never push a crate into a corner unless that corner is its target.</li>
+            <li>Use undo instead of restarting — one bad push can be undone in a tap.</li>
+            <li>Walk around a crate to push it from the other side; the hint shows the next step.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Arrows, WASD or swipe · Z undo · H hint · R restart level</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-blackjack">
+      <div class="help-card-head">
+        <span class="ico">♠️</span>
+        <h2>Blackjack</h2>
+        <span class="tag">Cards</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/blackjack.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Get a hand closer to 21 than the dealer's without going over.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>Number cards count at face value, face cards count 10, and an ace counts 11 or 1.</li>
+            <li>A two-card 21 is a natural blackjack and pays <b>3:2</b>.</li>
+            <li>Hit takes another card; stand passes to the dealer.</li>
+            <li>Double doubles your bet, deals one more card, then stands.</li>
+            <li>The dealer draws to 17 and stands on all 17s. Ties push and return your bet.</li>
+            <li>The shoe is six decks and is reshuffled when it runs low.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Stand on hard 17 or more; hit on anything 11 or less.</li>
+            <li>Double on 10 or 11 when the dealer shows a weak card (2–6).</li>
+            <li>Assume the dealer's hidden card is a 10 — that is the most common card.</li>
+            <li>The bankroll is only points. Nothing is bought or cashed out.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>H hit · S stand · D double · N new hand · or tap the buttons</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-bingo">
+      <div class="help-card-head">
+        <span class="ico">🎟️</span>
+        <h2>Bingo</h2>
+        <span class="tag">Cards</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/bingo.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Dab the numbers as they are called and be the first to complete a line.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>A 75-ball caller draws numbers from B, I, N, G and O; each letter owns 15 numbers.</li>
+            <li>Your card is 5×5 with a free centre square.</li>
+            <li>Dab a square when its number is called.</li>
+            <li>A line is any full row, column or diagonal; the free centre counts automatically.</li>
+            <li>Claim bingo when you have a line — the host checks that every number was really called.</li>
+            <li>Play solo against up to five bots, or host a room and invite friends by link.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Keep your card in view and dab as the number is called; late dabs are easy to forget.</li>
+            <li>Track two lines that share the centre — one dab can complete either.</li>
+            <li>On a new card, scan for the rows with the most numbers already called.</li>
+            <li>Room codes are 4 characters and can be shared as an invite link.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Click or tap to dab · B to claim bingo · rooms need internet for multiplayer</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-bingo-2">
+      <div class="help-card-head">
+        <span class="ico">🎱</span>
+        <h2>Bingo 2</h2>
+        <span class="tag">Cards</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/bingo-2.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Complete the round's pattern before the other seats and take a share of the pot.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>Choose a table stake and up to three cards; the ante is stake × cards for every seat.</li>
+            <li>Patterns include any line, four corners, X, T, H, climbing ladder, bullseye and blackout.</li>
+            <li>The round runs to a call budget, then pays every bingo by rank (55 / 25 / 12).</li>
+            <li>A jackpot pays an early bingo inside its call window, then resets to its seed.</li>
+            <li>Bots ante but never collect; their winnings are discarded.</li>
+            <li>Points are score tokens with no cash value — nothing is sold or redeemable.</li>
+            <li>A pattern of the day rotates daily, and a streak tracks consecutive days played.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Pick cards whose numbers cluster near the pattern you are chasing.</li>
+            <li>On blackout, budget your calls: the last squares are the expensive ones.</li>
+            <li>Play the daily pattern to build a streak; a blackout earns a streak freeze.</li>
+            <li>Restore codes move your points and record to another browser. Treat them like a password.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Click or tap to dab · card tabs for extra cards · 5-character room codes for friends</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-chromaclash">
+      <div class="help-card-head">
+        <span class="ico">🎴</span>
+        <h2>Chromaclash</h2>
+        <span class="tag">Cards</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/chromaclash.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Empty your hand first by matching the colour or shape on the discard pile.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>Play a card that matches the current colour or the current shape.</li>
+            <li>If you cannot play, draw from the well.</li>
+            <li>Jam skips the next player, Loop reverses direction, and Toll makes the next player draw.</li>
+            <li>Swap exchanges hands, Prism changes the colour, and Prism Toll does both.</li>
+            <li>When you play your last card, shout SOLO; the other players get a short window to catch you.</li>
+            <li>Play with 1–3 smart bots or host a private room with a 5-character code.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Hold a Prism until you are stuck — it is your reset button.</li>
+            <li>Watch the hand sizes: a Loop with one card left hands the turn straight back.</li>
+            <li>Save a Toll for the player closest to going out.</li>
+            <li>Do not call SOLO too early; a wrong call is caught and penalised.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Click a card to play · click the well to draw · rooms need internet for friends</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-thornlight">
+      <div class="help-card-head">
+        <span class="ico">🪲</span>
+        <h2>Thornlight</h2>
+        <span class="tag">Arcade</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/thornlight.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Hold the lantern line against waves of thornworms and the shards they shed.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>Your lantern beetle moves along the bottom and fires automatically.</li>
+            <li>Shooting a thornworm splits it into two faster, smaller segments.</li>
+            <li>Destroyed worms release bouncing thorn shards.</li>
+            <li>Bloom pods break when shot and can be used as cover or cleared for space.</li>
+            <li>Three lanterns: each hit costs one, and clearing a wave restores the pressure.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Keep moving sideways; standing still lines you up with every shard.</li>
+            <li>Clear the smallest worms first — they move fastest and are hardest to dodge.</li>
+            <li>Do not break bloom pods you are using as a shield.</li>
+            <li>Leave a gap in the middle of your lane for shards to bounce through.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Arrows or A/D to move · drag on touch · auto-fire is always on</p>
+        </section>
+      </div>
+    </article>
+    <article class="help-card" id="game-sudoku">
+      <div class="help-card-head">
+        <span class="ico">🔳</span>
+        <h2>Sudoku</h2>
+        <span class="tag">Puzzle</span>
+        <a class="btn btn-primary btn-sm help-go" href="games/sudoku.html">▶ Play</a>
+      </div>
+      <div class="help-cols">
+        <section>
+          <h3>Goal</h3>
+          <p>Fill the 9×9 grid so every row, column and 3×3 box contains the digits 1–9 exactly once.</p>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <ul>
+            <li>Every puzzle is generated fresh with exactly one solution.</li>
+            <li>The bold numbers are clues and cannot be changed.</li>
+            <li>Enter a digit in an empty square; duplicates are flagged immediately.</li>
+            <li>Notes mode lets you pencil in candidates without committing.</li>
+            <li>You have three hints, and every wrong digit counts as a mistake.</li>
+            <li>Easy, Medium and Hard differ in how many starting clues are left.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tips &amp; tricks</h3>
+          <ul>
+            <li>Start with the digit that appears most often — its missing squares are easiest to place.</li>
+            <li>Use notes to track candidates, then look for a square with only one left.</li>
+            <li>Scan each 3×3 box before each row; the box usually gives the answer.</li>
+            <li>If a digit must go in one of two squares in a row, mark it — that blocks the rest of the box.</li>
+            <li>Take a hint when you are truly stuck; it costs nothing but your best time.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Controls</h3>
+          <p>Click a square then a digit · arrow keys move · 1–9 place · 0/⌫ erase · N notes · H hint · U undo</p>
+        </section>
+      </div>
+    </article>
+
+  <p class="hint-note" style="margin-top:26px">
+    Stuck on a rule, found a bug, or want a new game? <a href="chat.html">Leave a note in the guestbook</a>.
+  </p>
+</main>
+
+<footer>
+  Built with HTML, CSS and vanilla JavaScript · <a href="https://github.com/jiffythorn/game-hub" target="_blank" rel="noopener">Source on GitHub</a> · <a href="terms.html">Terms &amp; points notice</a> · MIT License
+</footer>
+
+</body>
+</html>

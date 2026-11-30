@@ -16,6 +16,7 @@
   <div class="spacer"></div>
   <a class="link hide-sm" href="../index.html#games">All games</a>
   <a class="link hide-sm" href="../index.html#download">Download</a>
+  <a class="link hide-sm" href="../help.html">📖 Help</a>
   <a class="link hide-sm" href="../chat.html">💬 Guestbook</a>
   <a class="btn btn-primary btn-sm" href="../index.html#games">← Arcade</a>
 </header>
@@ -63,6 +64,49 @@
     <span>Right-click or <b>Flag mode</b> to flag</span>
     <span>First click is always safe</span>
   </div>
+<!-- game-help:start -->
+  <details class="game-help">
+    <summary>📖 How to play Minefield — rules, tips &amp; tricks</summary>
+    <div class="game-help-grid">
+      <section>
+        <h3>Goal</h3>
+        <p>Open every safe square without detonating a mine.</p>
+      </section>
+      <section>
+        <h3>Rules</h3>
+        <ul>
+          <li>A number tells you how many mines touch that square, including diagonals.</li>
+          <li>Your first reveal is always safe: mines are placed after it and never next to it.</li>
+          <li>Flag suspected mines so you do not click them by accident.</li>
+          <li>The field is won when every non-mine square is open; flags are optional.</li>
+          <li>Three levels: 9×9 with 10 mines, 16×16 with 40, and 24×16 with 99.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Tips &amp; tricks</h3>
+        <ul>
+          <li>Start in a corner or edge — fewer neighbours means easier counting.</li>
+          <li>If a number already has that many flags around it, every other neighbour is safe.</li>
+          <li>If a number has exactly as many hidden neighbours left as its value, they are all mines.</li>
+          <li>On touch screens, press and hold a square to flag it (or turn on Flag mode).</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Controls</h3>
+        <p>Click to open · right-click or long-press to flag · F toggles flag mode</p>
+        <p><a href="../help.html#game-minefield">Full rules &amp; tricks →</a></p>
+      </section>
+      <section>
+        <h3>More games</h3>
+        <ul>
+          <li><a href="2048.html">🔢 2048 Merge</a></li>
+          <li><a href="blocks.html">🟪 Block Drop</a></li>
+          <li><a href="swarm.html">👾 Star Swarm</a></li>
+        </ul>
+      </section>
+    </div>
+  </details>
+  <!-- game-help:end -->
 </main>
 
 <script>

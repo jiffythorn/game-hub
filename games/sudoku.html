@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku — Game Hub</title>
+<meta name="description" content="Play Sudoku free online. Three difficulties, pencil notes, hints and undo, a timer with saved bests, keyboard or touch controls. Download to play offline.">
+<meta name="theme-color" content="#0a0d14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔳</text></svg>">
+<link rel="stylesheet" href="../style.css">
+  <script src="game-ui.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="../index.html"><span class="logo">🎮</span> Game Hub</a>
+  <div class="spacer"></div>
+  <a class="link hide-sm" href="../index.html#games">All games</a>
+  <a class="link hide-sm" href="../help.html">📖 Help</a>
+  <a class="link hide-sm" href="../index.html#download">Download</a>
+  <a class="link hide-sm" href="../chat.html">💬 Guestbook</a>
+  <a class="btn btn-primary btn-sm" href="../index.html#games">← Arcade</a>
+</header>
+
+<main class="game-page page-sudoku">
+  <div class="game-head">
+    <div class="big">🔳</div>
+    <div class="grow">
+      <h1>Sudoku</h1>
+      <p>Fill every row, column and 3×3 box with the digits 1–9. Every puzzle is generated fresh and guaranteed to have exactly one solution.</p>
+    </div>
+    <div class="acts">
+      <a class="btn btn-green btn-sm" href="../downloads/sudoku.zip" download>⬇ Download</a>
+      <button class="btn btn-primary btn-sm" id="newBtn">↻ New puzzle</button>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="chip on">⏱ Time <b aria-live="polite" id="time">0:00</b></div>
+    <div class="chip">Mistakes <b aria-live="polite" id="mistakes">0</b></div>
+    <div class="chip">Hints <b aria-live="polite" id="hints">3</b></div>
+    <div class="chip">Filled <b aria-live="polite" id="filled">0/81</b></div>
+    <div class="chip">Best <b aria-live="polite" id="best">—</b></div>
+    <div class="chip">Level
+      <select id="diff" aria-label="Difficulty" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font:inherit;font-size:13px;margin-left:4px">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="sudoku-wrap">
+      <div class="sudoku-board" id="board" role="grid" aria-label="Sudoku board"></div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="ov-ico" id="ovIco">🏆</div>
+      <h2 id="ovTitle">Solved!</h2>
+      <p id="ovText"></p>
+      <button class="btn btn-primary" id="startBtn">▶ New puzzle</button>
+    </div>
+  </div>
+
+  <div class="sudoku-pad" id="pad" aria-label="Number pad"></div>
+
+  <div class="sudoku-tools">
+    <button class="btn btn-ghost btn-sm" id="eraseBtn">⌫ Erase</button>
+    <button class="btn btn-ghost btn-sm" id="notesBtn" aria-pressed="false">✎ Notes: off</button>
+    <button class="btn btn-ghost btn-sm" id="hintBtn">💡 Hint</button>
+    <button class="btn btn-ghost btn-sm" id="undoBtn">↶ Undo</button>
+  </div>
+
+  <div class="controls-hint">
+    <span>Click or tap a square, then a digit</span>
+    <span><kbd>1</kbd>–<kbd>9</kbd> place · <kbd>0</kbd> / <kbd>⌫</kbd> erase</span>
+    <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> move</span>
+    <span><kbd>N</kbd> notes · <kbd>H</kbd> hint · <kbd>U</kbd> undo</span>
+  </div>
+
+  <!-- game-help:start -->
+  <details class="game-help">
+    <summary>📖 How to play Sudoku — rules, tips &amp; tricks</summary>
+    <div class="game-help-grid">
+      <section>
+        <h3>Goal</h3>
+        <p>Fill the 9×9 grid so every row, column and 3×3 box contains the digits 1–9 exactly once.</p>
+      </section>
+      <section>
+        <h3>Rules</h3>
+        <ul>
+          <li>Every puzzle is generated fresh with exactly one solution.</li>
+          <li>The bold numbers are clues and cannot be changed.</li>
+          <li>Enter a digit in an empty square; duplicates are flagged immediately.</li>
+          <li>Notes mode lets you pencil in candidates without committing.</li>
+          <li>You have three hints, and every wrong digit counts as a mistake.</li>
+          <li>Easy, Medium and Hard differ in how many starting clues are left.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Tips &amp; tricks</h3>
+        <ul>
+          <li>Start with the digit that appears most often — its missing squares are easiest to place.</li>
+          <li>Use notes to track candidates, then look for a square with only one left.</li>
+          <li>Scan each 3×3 box before each row; the box usually gives the answer.</li>
+          <li>If a digit must go in one of two squares in a row, mark it — that blocks the rest of the box.</li>
+          <li>Take a hint when you are truly stuck; it costs nothing but your best time.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Controls</h3>
+        <p>Click a square then a digit · arrow keys move · 1–9 place · 0/⌫ erase · N notes · H hint · U undo</p>
+        <p><a href="../help.html#game-sudoku">Full rules &amp; tricks →</a></p>
+      </section>
+      <section>
+        <h3>More games</h3>
+        <ul>
+          <li><a href="snake.html">🐍 Snake</a></li>
+          <li><a href="brick-breaker.html">🧱 Brick Breaker</a></li>
+          <li><a href="paddle.html">🏓 Paddle Duel</a></li>
+        </ul>
+      </section>
+    </div>
+  </details>
+  <!-- game-help:end -->
+
+  <p class="hint-note" id="note" aria-live="polite"></p>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const boardEl = $('board'), padEl = $('pad'), overlay = $('overlay');
+  const timeEl = $('time'), mistakesEl = $('mistakes'), hintsEl = $('hints'), filledEl = $('filled'), bestEl = $('best');
+  const diffEl = $('diff'), notesBtn = $('notesBtn'), noteEl = $('note');
+  const ovIco = $('ovIco'), ovTitle = $('ovTitle'), ovText = $('ovText'), startBtn = $('startBtn');
+
+  const SAVE_KEY = 'gh.sudoku.save';
+  const LEVELS = {
+    easy:   {clues: 46, label: 'Easy'},
+    medium: {clues: 36, label: 'Medium'},
+    hard:   {clues: 30, label: 'Hard'}
+  };
+
+  let solution, puzzle, values, notes, hinted;
+  let selected = -1, mistakes = 0, hintsLeft = 3, seconds = 0, timer = null;
+  let notesMode = false, solved = false, difficulty = 'medium';
+  let history = [];
+  let valEls = [], noteEls = [], cells = [];
+
+  /* ---------- puzzle generation ---------- */
+  const shuffle = arr => {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  };
+
+  const rowOf = i => (i / 9) | 0;
+  const colOf = i => i % 9;
+  const boxOf = i => ((rowOf(i) / 3) | 0) * 3 + ((colOf(i) / 3) | 0);
+
+  function canPlace(b, i, v) {
+    const r = rowOf(i), c = colOf(i);
+    for (let k = 0; k < 9; k++) {
+      if (b[r * 9 + k] === v || b[k * 9 + c] === v) return false;
+    }
+    const br = ((r / 3) | 0) * 3, bc = ((c / 3) | 0) * 3;
+    for (let dr = 0; dr < 3; dr++)
+      for (let dc = 0; dc < 3; dc++)
+        if (b[(br + dr) * 9 + bc + dc] === v) return false;
+    return true;
+  }
+
+  function fillBoard(b, pos) {
+    if (pos === 81) return true;
+    if (b[pos]) return fillBoard(b, pos + 1);
+    for (const v of shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9])) {
+      if (!canPlace(b, pos, v)) continue;
+      b[pos] = v;
+      if (fillBoard(b, pos + 1)) return true;
+      b[pos] = 0;
+    }
+    return false;
+  }
+
+  // Counts solutions up to `limit`, choosing the most constrained square first.
+  // A node budget bails out on pathological boards and is treated as ambiguous.
+  function countSolutions(start, limit) {
+    const b = start.slice();
+    let count = 0, nodes = 0;
+
+    function rec() {
+      if (++nodes > 120000) return true;
+      let pick = -1, pickCands = null;
+      for (let i = 0; i < 81; i++) {
+        if (b[i]) continue;
+        const cands = [];
+        for (let v = 1; v <= 9; v++) if (canPlace(b, i, v)) cands.push(v);
+        if (!cands.length) return false;
+        if (pick === -1 || cands.length < pickCands.length) {
+          pick = i; pickCands = cands;
+          if (cands.length === 1) break;
+        }
+      }
+      if (pick === -1) { count++; return count >= limit; }
+      for (const v of pickCands) {
+        b[pick] = v;
+        if (rec()) { b[pick] = 0; return true; }
+        b[pick] = 0;
+      }
+      return false;
+    }
+
+    rec();
+    return count;
+  }
+
+  function generate(level) {
+    const full = new Array(81).fill(0);
+    fillBoard(full, 0);
+    const p = full.slice();
+    const cellsOrder = shuffle(Array.from({length: 81}, (_, i) => i));
+    let clues = 81;
+    const target = LEVELS[level].clues;
+    for (const i of cellsOrder) {
+      if (clues <= target) break;
+      const v = p[i];
+      p[i] = 0;
+      if (countSolutions(p, 2) !== 1) p[i] = v;
+      else clues--;
+    }
+    return {solution: full, puzzle: p};
+  }
+
+  /* ---------- storage ---------- */
+  const bestKey = () => 'gh.sudoku.best.' + difficulty;
+
+  function readBest() {
+    try {
+      const raw = GH.readJSON(bestKey(), null);
+      return raw && Number.isFinite(raw.s) ? raw : null;
+    } catch { return null; }
+  }
+
+  function fmt(s) {
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function showBest() {
+    const b = readBest();
+    bestEl.textContent = b ? fmt(b.s) : '—';
+  }
+
+  function saveGame() {
+    if (solved) return;
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        d: difficulty,
+        p: puzzle.join(''),
+        s: solution.join(''),
+        v: values.join(''),
+        n: notes.join(','),
+        t: seconds,
+        m: mistakes,
+        h: hintsLeft
+      }));
+    } catch {}
+  }
+
+  function clearSave() {
+    try { localStorage.removeItem(SAVE_KEY); } catch {}
+  }
+
+  function loadGame() {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch { return false; }
+    if (!data || typeof data.p !== 'string' || data.p.length !== 81) return false;
+    if (typeof data.v !== 'string' || data.v.length !== 81) return false;
+    if (!LEVELS[data.d]) return false;
+    const p = data.p.split('').map(Number);
+    const s = data.s.split('').map(Number);
+    const v = data.v.split('').map(Number);
+    const n = String(data.n || '').split(',').map(Number);
+    if (p.length !== 81 || s.length !== 81 || v.length !== 81) return false;
+    if (n.length !== 81 || n.some(x => !Number.isFinite(x))) return false;
+    if (v.every((x, i) => x === s[i])) return false;
+    puzzle = p; solution = s; values = v; notes = n;
+    hinted = values.map(() => false);
+    difficulty = data.d;
+    seconds = Number(data.t) || 0;
+    mistakes = Number(data.m) || 0;
+    hintsLeft = Number.isFinite(data.h) ? data.h : 3;
+    diffEl.value = difficulty;
+    return true;
+  }
+
+  /* ---------- rendering ---------- */
+  function buildBoard() {
+    for (let i = 0; i < 81; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sd-cell';
+      btn.dataset.i = i;
+      btn.setAttribute('role', 'gridcell');
+      const val = document.createElement('span');
+      val.className = 'sd-val';
+      const note = document.createElement('span');
+      note.className = 'sd-note';
+      const spans = [];
+      for (let n = 1; n <= 9; n++) {
+        const s = document.createElement('span');
+        s.textContent = n;
+        note.appendChild(s);
+        spans.push(s);
+      }
+      btn.appendChild(val);
+      btn.appendChild(note);
+      btn.addEventListener('click', () => select(i));
+      boardEl.appendChild(btn);
+      cells.push(btn); valEls.push(val); noteEls.push(spans);
+    }
+    for (let n = 1; n <= 9; n++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sd-num';
+      b.textContent = n;
+      b.dataset.n = n;
+      b.addEventListener('click', () => place(selected, n));
+      padEl.appendChild(b);
+    }
+  }
+
+  function peerOf(a, b) {
+    return rowOf(a) === rowOf(b) || colOf(a) === colOf(b) || boxOf(a) === boxOf(b);
+  }
+
+  function render() {
+    const selVal = selected >= 0 ? values[selected] : 0;
+    for (let i = 0; i < 81; i++) {
+      const el = cells[i], v = values[i];
+      let cls = 'sd-cell';
+      if (puzzle[i]) cls += ' given';
+      if (selected >= 0 && i === selected) cls += ' sel';
+      else if (selected >= 0 && peerOf(i, selected)) {
+        cls += ' peer';
+        if (v && v === selVal) cls += ' same';
+      }
+      if (v && v !== solution[i]) cls += ' wrong';
+      if (hinted[i]) cls += ' hinted';
+      if (solved) cls += ' solved';
+      el.className = cls;
+      el.setAttribute('aria-label', 'Row ' + (rowOf(i) + 1) + ' column ' + (colOf(i) + 1) + ', ' + (v || 'empty'));
+      valEls[i].textContent = v || '';
+      const mask = notes[i];
+      for (let n = 1; n <= 9; n++) noteEls[i][n - 1].classList.toggle('on', !v && !!(mask & (1 << n)));
+    }
+
+    timeEl.textContent = fmt(seconds);
+    mistakesEl.textContent = mistakes;
+    hintsEl.textContent = hintsLeft;
+    filledEl.textContent = values.filter(Boolean).length + '/81';
+    updatePad();
+    showBest();
+  }
+
+  function updatePad() {
+    for (const btn of padEl.children) {
+      const n = +btn.dataset.n;
+      let done = 0;
+      for (let i = 0; i < 81; i++) if (values[i] === n && solution[i] === n) done++;
+      btn.classList.toggle('done', done === 9);
+      btn.disabled = done === 9;
+    }
+  }
+
+  function note(text) {
+    noteEl.textContent = text;
+    clearTimeout(note._t);
+    if (text) note._t = setTimeout(() => { noteEl.textContent = ''; }, 2600);
+  }
+
+  /* ---------- game actions ---------- */
+  function startClock() {
+    if (timer || solved) return;
+    timer = setInterval(() => { seconds++; timeEl.textContent = fmt(seconds); }, 1000);
+  }
+
+  function stopClock() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  function pushHistory(i) {
+    history.push({i, v: values[i], n: notes[i], m: mistakes});
+    if (history.length > 120) history.shift();
+  }
+
+  function select(i) {
+    selected = i;
+    render();
+  }
+
+  function place(i, v) {
+    if (solved) return;
+    if (i < 0) { note('Pick a square first.'); return; }
+    if (puzzle[i]) return;
+    startClock();
+
+    if (notesMode) {
+      pushHistory(i);
+      if (values[i]) { values[i] = 0; notes[i] = 0; }
+      notes[i] ^= (1 << v);
+      render(); saveGame();
+      return;
+    }
+
+    if (values[i] === v) {
+      pushHistory(i);
+      values[i] = 0;
+      render(); saveGame();
+      return;
+    }
+
+    pushHistory(i);
+    values[i] = v;
+    notes[i] = 0;
+    if (v !== solution[i]) {
+      mistakes++;
+      note('Not quite — that digit repeats or breaks the solution.');
+    } else {
+      clearPeerNotes(i, v);
+      note('');
+    }
+    render(); saveGame(); checkSolved();
+  }
+
+  function clearPeerNotes(i, v) {
+    const bit = 1 << v;
+    for (let k = 0; k < 81; k++) {
+      if (k !== i && peerOf(k, i)) notes[k] &= ~bit;
+    }
+  }
+
+  function erase(i) {
+    if (solved || i < 0 || puzzle[i]) return;
+    if (!values[i] && !notes[i]) return;
+    pushHistory(i);
+    values[i] = 0;
+    notes[i] = 0;
+    render(); saveGame();
+  }
+
+  function undo() {
+    if (solved) return;
+    const last = history.pop();
+    if (!last) { note('Nothing to undo yet.'); return; }
+    values[last.i] = last.v;
+    notes[last.i] = last.n;
+    mistakes = last.m;
+    selected = last.i;
+    render(); saveGame();
+  }
+
+  function hint() {
+    if (solved) return;
+    if (hintsLeft <= 0) { note('No hints left — you have used all three.'); return; }
+    startClock();
+    let target = (selected >= 0 && values[selected] !== solution[selected]) ? selected : -1;
+    if (target === -1) {
+      const empties = [];
+      for (let i = 0; i < 81; i++) if (values[i] !== solution[i]) empties.push(i);
+      if (!empties.length) return;
+      target = empties[(Math.random() * empties.length) | 0];
+    }
+    pushHistory(target);
+    values[target] = solution[target];
+    notes[target] = 0;
+    hinted[target] = true;
+    clearPeerNotes(target, solution[target]);
+    hintsLeft--;
+    selected = target;
+    note('Hint placed in row ' + (rowOf(target) + 1) + ', column ' + (colOf(target) + 1) + '.');
+    render(); saveGame(); checkSolved();
+  }
+
+  function checkSolved() {
+    for (let i = 0; i < 81; i++) if (values[i] !== solution[i]) return;
+    solved = true;
+    stopClock();
+    clearSave();
+    const prev = readBest();
+    const isBest = !prev || seconds < prev.s || (seconds === prev.s && mistakes < (prev.m || 0));
+    if (isBest) {
+      try { localStorage.setItem(bestKey(), JSON.stringify({s: seconds, m: mistakes})); } catch {}
+    }
+    const played = GH.readNumber('gh.sudoku.solved', 0) + 1;
+    try { localStorage.setItem('gh.sudoku.solved', String(played)); } catch {}
+    ovIco.textContent = '🏆';
+    ovTitle.textContent = 'Solved!';
+    ovText.textContent = LEVELS[difficulty].label + ' puzzle finished in ' + fmt(seconds) +
+      ' with ' + mistakes + ' mistake' + (mistakes === 1 ? '' : 's') +
+      (isBest ? ' — a new best time!' : '.');
+    startBtn.textContent = '▶ New puzzle';
+    overlay.classList.add('show');
+    render();
+  }
+
+  function newGame(level) {
+    difficulty = level || diffEl.value;
+    diffEl.value = difficulty;
+    clearSave();
+    const made = generate(difficulty);
+    solution = made.solution;
+    puzzle = made.puzzle;
+    values = puzzle.slice();
+    notes = new Array(81).fill(0);
+    hinted = new Array(81).fill(false);
+    selected = -1;
+    mistakes = 0;
+    hintsLeft = 3;
+    seconds = 0;
+    solved = false;
+    history = [];
+    stopClock();
+    overlay.classList.remove('show');
+    render();
+    note(LEVELS[difficulty].label + ' puzzle — ' + puzzle.filter(Boolean).length + ' starting clues.');
+  }
+
+  function setNotes(on) {
+    notesMode = on;
+    notesBtn.textContent = '✎ Notes: ' + (on ? 'on' : 'off');
+    notesBtn.classList.toggle('on', on);
+    notesBtn.setAttribute('aria-pressed', String(on));
+  }
+
+  /* ---------- controls ---------- */
+  diffEl.addEventListener('change', () => {
+    if (solved || confirm('Start a new ' + LEVELS[diffEl.value].label.toLowerCase() + ' puzzle? Current progress is lost.')) {
+      newGame(diffEl.value);
+    } else {
+      diffEl.value = difficulty;
+    }
+  });
+
+  $('newBtn').addEventListener('click', () => newGame());
+  startBtn.addEventListener('click', () => newGame());
+  $('eraseBtn').addEventListener('click', () => erase(selected));
+  $('hintBtn').addEventListener('click', hint);
+  $('undoBtn').addEventListener('click', undo);
+  notesBtn.addEventListener('click', () => setNotes(!notesMode));
+
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    const k = e.key;
+
+    if (/^[1-9]$/.test(k)) {
+      e.preventDefault();
+      if (selected < 0) note('Pick a square first.');
+      else place(selected, +k);
+      return;
+    }
+    if (k === '0' || k === 'Backspace' || k === 'Delete') {
+      e.preventDefault();
+      erase(selected);
+      return;
+    }
+    if (k === 'n' || k === 'N') { e.preventDefault(); setNotes(!notesMode); return; }
+    if (k === 'h' || k === 'H') { e.preventDefault(); hint(); return; }
+    if (k === 'u' || k === 'U') { e.preventDefault(); undo(); return; }
+
+    const moves = {arrowup: -9, arrowdown: 9, arrowleft: -1, arrowright: 1};
+    const low = k.toLowerCase();
+    if (moves[low] !== undefined) {
+      e.preventDefault();
+      if (selected < 0) { select(40); return; }
+      let n = selected + moves[low];
+      if (low === 'arrowleft' && colOf(selected) === 0) n = selected;
+      if (low === 'arrowright' && colOf(selected) === 8) n = selected;
+      if (n >= 0 && n < 81) select(n);
+    }
+  });
+
+  window.addEventListener('beforeunload', saveGame);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); });
+
+  /* ---------- boot ---------- */
+  buildBoard();
+  setNotes(false);
+  if (loadGame()) {
+    render();
+    note('Resumed your ' + LEVELS[difficulty].label.toLowerCase() + ' puzzle from this browser.');
+  } else {
+    newGame('medium');
+  }
+})();
+</script>
+
+</body>
+</html>
