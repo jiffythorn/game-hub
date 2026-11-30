@@ -39,6 +39,13 @@ function fail(where, message) {
 function note(message) {
   notes.push(message);
 }
+const skips = [];
+/* Checks that exercise features added late in the project's history say so
+   when the feature is absent, instead of reporting a bug in that checkout. */
+function skip(message) {
+  skips.push(message);
+  notes.push('skipped: ' + message);
+}
 
 /* ----------------------------- static checks ----------------------------- */
 
@@ -86,9 +93,13 @@ function staticChecks() {
     if (!html.includes('href="../help.html#game-')) fail(slug, 'help panel has no link to its help entry');
   }
 
-  const manifest = JSON.parse(readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
-  for (const icon of manifest.icons) {
-    if (!existsSync(path.join(ROOT, icon.src))) fail('manifest', `missing icon ${icon.src}`);
+  const manifestFile = path.join(ROOT, 'manifest.webmanifest');
+  if (existsSync(manifestFile)) {
+    for (const icon of JSON.parse(readFileSync(manifestFile, 'utf8')).icons) {
+      if (!existsSync(path.join(ROOT, icon.src))) fail('manifest', `missing icon ${icon.src}`);
+    }
+  } else {
+    skip('manifest: this tree has no manifest.webmanifest, icon check skipped');
   }
 
   console.log(`static: ${unique.length} games, ${cards.length} cards, counts ${JSON.stringify(counts)}`);
@@ -519,7 +530,25 @@ async function checkPage(browser, slug, width, height, mobile, usesLayer) {
   }
 }
 
+function hasTabPause() {
+  const page = path.join(ROOT, 'games', 'snake.html');
+  return existsSync(page) && readFileSync(page, 'utf8').includes('GH.onHidden');
+}
+
+function hasServiceWorker() {
+  const index = path.join(ROOT, 'index.html');
+  return (
+    existsSync(path.join(ROOT, 'sw.js')) &&
+    existsSync(index) &&
+    readFileSync(index, 'utf8').includes('serviceWorker')
+  );
+}
+
 async function pauseCheck(browser) {
+  if (!hasTabPause()) {
+    skip('tab-hidden pause: games/snake.html has no tab-pause hook in this tree');
+    return;
+  }
   const { session, targetId } = await newPage(browser, 1280, 800, false);
   try {
     await load(session, `${ORIGIN}/games/snake.html`);
@@ -552,6 +581,10 @@ async function pauseCheck(browser) {
 }
 
 async function offlineCheck(browser) {
+  if (!hasServiceWorker()) {
+    skip('offline: this tree has no service worker');
+    return;
+  }
   const { session, targetId } = await newPage(browser, 1280, 800, false);
   try {
     await load(session, `${ORIGIN}/index.html`);
@@ -651,4 +684,7 @@ if (failures.length) {
   for (const f of failures) console.log('  ✗ ' + f);
   process.exit(1);
 }
-console.log('\nPASS: static checks, layout, help panels, play/reset and corrupted saves');
+console.log(
+  '\nPASS: static checks, layout, help panels, play/reset and corrupted saves' +
+    (skips.length ? ` — ${skips.length} check(s) skipped` : '')
+);

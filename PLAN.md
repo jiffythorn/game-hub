@@ -468,6 +468,22 @@ Cut what the checks did not use, after the queue pass had added it:
 Rebuilt zips (snake 18.3 KB → 16.4 KB) and the offline bundle; `node
 scripts/smoke.mjs` passes, including the offline reload through the new worker.
 
+### 30 November 2026 — commit-by-commit smoke check
+
+Each of this pass's three commits was checked out into its own detached
+worktree and smoke-tested on its own, to confirm none depends on a later one:
+`b6f3375` (help + Sudoku), `7c6ccda` (bug fixes + filtering), `4ee58c5`
+(layer + offline). All 34 page checks pass at every commit, and `7c6ccda` and
+`4ee58c5` pass outright. The only failures were later-commit features:
+`HUD has no aria-live` on `b6f3375` (added in `7c6ccda`), and tab-hidden pause
+plus the offline reload on both earlier commits (both arrive with `4ee58c5`).
+No reordering was needed.
+
+The harness now guards its `manifest.webmanifest` read and skips the pause and
+offline checks with a note when the tree has no hook or worker, so
+`node scripts/smoke.mjs` gives a verdict at any commit instead of throwing
+ENOENT.
+
 ### Not verified
 
 - Tab-hidden pause is exercised by faking `visibilitychange` (this Chrome has no
