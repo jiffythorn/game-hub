@@ -483,7 +483,10 @@ The harness now guards its `manifest.webmanifest` read and skips the HUD
 `aria-live`, pause and offline checks with a note when the tree lacks that
 feature, so `node scripts/smoke.mjs` is green at every one of these commits
 instead of throwing ENOENT or failing on work that had not landed yet
-(`b6f3375` skips four checks, `7c6ccda` three, `4ee58c5` none).
+(`b6f3375` skips four checks, `7c6ccda` three, `4ee58c5` none). The HUD gate
+counts the pages that announce rather than trusting one of them, so `b6f3375`'s
+7 of 17 HUD pages is a skip, while stripping `aria-live` from one page of a
+compliant tree still fails.
 
 ### Not verified
 
