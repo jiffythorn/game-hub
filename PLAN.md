@@ -503,6 +503,28 @@ shown. Stubbing Sudoku's hook makes it fail (`0:01 → 0:03` while hidden), so t
 check is not vacuous. The visibility change is synthetic in this Chrome, as for
 the tab-pause check, so this is still not a real device test.
 
+### 1 December 2026 — Escape closes the panel on top
+
+Escape only resumed a paused game: the shared layer looked for `/pause/i` in
+the panel title and did nothing otherwise, so an intro, a win or a lost round
+stayed up until its own button was clicked. The layer now takes the topmost open
+`.overlay` and presses its primary button (start, resume, play again), falling
+back to its first live button; a panel whose primary is disabled is left alone.
+It consumes the key, so a page's own Escape shortcut cannot toggle the pause
+straight back on.
+
+Bingo 2, Blackjack and Chromaclash do not load the shared layer, so each got the
+same behaviour beside the keys it already handles. Bingo 2's edit went into
+`bingo-2/index.html` and was regenerated with `scripts/build_bingo2.py`, then
+`scripts/build_help.py` put the help panel back.
+
+The harness gained an Escape check over six pages: the panel each page opens
+with must close on a real Escape press, and Block Drop must still pause on the
+next press and resume once on the press after — the case that would break if
+the layer clicked the button without consuming the key. Stubbing out the
+layer's click and reverting the three pages makes all seven assertions fail, so
+the check is not vacuous.
+
 ### Not verified
 
 - Tab-hidden pause is exercised by faking `visibilitychange` (this Chrome has no

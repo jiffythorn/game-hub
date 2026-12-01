@@ -3277,6 +3277,12 @@
     const tag = (event.target && event.target.tagName) || '';
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(tag)) return;
     if (event.key === 'Escape') {
+      // The panel's own button is the way out of it, so Escape presses that.
+      if ($('overlay').classList.contains('show')) {
+        event.preventDefault();
+        if (!$('ovBtn').disabled && $('ovBtn').onclick) $('ovBtn').click();
+        return;
+      }
       if (!$('chatDrawer').hidden) closeChat();
       else if (!$('roomModal').classList.contains('show')) closeRooms();
     }

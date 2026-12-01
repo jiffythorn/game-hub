@@ -563,6 +563,12 @@ const CLOCKED = [
   ['memory', `document.querySelector('#startBtn').click(); document.querySelector('#grid .mem-card').click()`],
 ];
 
+/* Escape closes whatever panel is on top, the way its own button would. */
+function hasEscapeClose() {
+  const layer = path.join(ROOT, 'games', 'game-ui.js');
+  return existsSync(layer) && readFileSync(layer, 'utf8').includes('escapeAction');
+}
+
 function hasServiceWorker() {
   const index = path.join(ROOT, 'index.html');
   return (
@@ -659,6 +665,78 @@ async function clockPauseCheck(browser) {
   }
 }
 
+const OPEN_PANEL = `(() => {
+  const panels = [...document.querySelectorAll('.overlay.show, .overlay.visible')].filter((p) => {
+    const r = p.getBoundingClientRect();
+    return r.width > 1 && r.height > 1;
+  });
+  const panel = panels[panels.length - 1];
+  return { showing: !!panel, title: panel ? ((panel.querySelector('h2') || {}).textContent || '') : '' };
+})()`;
+
+/* Pages that open with a panel: two that load the layer, one that also keeps
+   its own Escape for pause, and the three that handle their own keys. */
+const ESCAPE_PAGES = ['snake', '2048', 'blocks', 'blackjack', 'bingo-2', 'chromaclash'];
+
+async function pressKey(session, key) {
+  const vk = key === 'Escape' ? 27 : 0;
+  for (const type of ['keyDown', 'keyUp']) {
+    await session.send('Input.dispatchKeyEvent', {
+      type,
+      key,
+      code: key,
+      windowsVirtualKeyCode: vk,
+      nativeVirtualKeyCode: vk,
+    });
+  }
+}
+
+async function escapeCheck(browser) {
+  if (!hasEscapeClose()) {
+    skip('Escape closes the top panel: games/game-ui.js has no overlay Escape in this tree');
+    return;
+  }
+  for (const slug of ESCAPE_PAGES) {
+    const { session, targetId } = await newPage(browser, 1280, 800, false);
+    try {
+      await load(session, `${ORIGIN}/games/${slug}.html`);
+      await sleep(250);
+      const before = await evaluate(session, OPEN_PANEL);
+      if (!before.showing) {
+        skip(`Escape closes the top panel: ${slug} opens with no panel`);
+        continue;
+      }
+      await pressKey(session, 'Escape');
+      await sleep(400);
+      const after = await evaluate(session, OPEN_PANEL);
+      if (after.showing) fail('Escape closes the top panel', `${slug}: "${before.title}" still open after Escape`);
+      else note(`Escape closes the top panel: ${slug} "${before.title}" → closed`);
+
+      if (slug !== 'blocks') continue;
+      // No panel is open now, so Escape belongs to the page again: it pauses,
+      // and the next press resumes once (the shared handler consumes the key,
+      // so the page's own Escape cannot pause it straight back on).
+      await pressKey(session, 'Escape');
+      await sleep(350);
+      const paused = await evaluate(session, OPEN_PANEL);
+      if (!/paused/i.test(paused.title)) {
+        fail('Escape closes the top panel', `blocks: Escape no longer pauses (panel: "${paused.title}")`);
+        continue;
+      }
+      await pressKey(session, 'Escape');
+      await sleep(350);
+      const resumed = await evaluate(session, OPEN_PANEL);
+      if (resumed.showing) fail('Escape closes the top panel', 'blocks: Escape on a paused game left the panel open');
+      else note('Escape closes the top panel: blocks pauses, then resumes, one press each');
+    } catch (err) {
+      fail('Escape closes the top panel', `${slug}: ${String(err).slice(0, 160)}`);
+    } finally {
+      session.close();
+      await browser.send('Target.closeTarget', { targetId }).catch(() => {});
+    }
+  }
+}
+
 async function offlineCheck(browser) {
   if (!hasServiceWorker()) {
     skip('offline: this tree has no service worker');
@@ -721,6 +799,7 @@ async function browserChecks() {
     console.log('');
     await pauseCheck(browser);
     await clockPauseCheck(browser);
+    await escapeCheck(browser);
     await offlineCheck(browser);
   } finally {
     browser.close();

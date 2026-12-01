@@ -40,8 +40,9 @@
     });
   };
 
-  /* Overlays take focus when they open, give it back when they close, and
-     Escape resumes a paused game. */
+  /* Overlays take focus when they open and give it back when they close.
+     Escape presses the topmost panel's own button, so a panel with no pause
+     behind it — an intro, a win, a lost round — closes the same way. */
   (function overlayFocus() {
     var ACTIONS =
       'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -53,6 +54,16 @@
         var rect = el.getBoundingClientRect();
         return rect.width > 1 && rect.height > 1;
       });
+    }
+
+    /* The panel's own way out: its primary button when that is live (start,
+       resume, play again), otherwise its first live button. A panel that is
+       only waiting, with its primary disabled, is left alone. */
+    function escapeAction(panel) {
+      var primary = panel.querySelector('.btn-primary');
+      var actions = visibleActions(panel);
+      if (primary) return actions.indexOf(primary) >= 0 ? primary : null;
+      return actions.length ? actions[0] : null;
     }
 
     function isOpen(panel) {
@@ -96,11 +107,14 @@
         if (event.key !== 'Escape') return;
         var panels = document.querySelectorAll('.overlay.show, .overlay.visible');
         for (var i = panels.length - 1; i >= 0; i--) {
-          if (!/pause/i.test((panels[i].querySelector('h2') || {}).textContent || '')) continue;
-          var actions = visibleActions(panels[i]);
-          if (!actions.length) continue;
+          if (!isOpen(panels[i])) continue;
+          var action = escapeAction(panels[i]);
+          if (!action) continue;
           event.preventDefault();
-          actions[0].click();
+          /* The page's own Escape shortcut must not run as well: Escape on a
+             paused game resumes it once, not twice. */
+          event.stopPropagation();
+          action.click();
           return;
         }
       },

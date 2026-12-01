@@ -344,6 +344,8 @@
     else if (k === 's') { e.preventDefault(); stand(); }
     else if (k === 'd') { e.preventDefault(); double(); }
     else if (k === 'n') { e.preventDefault(); if (!active) { overlay.classList.remove('show'); deal(); } }
+    // The panel's own button is the way out of it, so Escape presses that.
+    else if (k === 'escape' && overlay.classList.contains('show')) { e.preventDefault(); startBtn.click(); }
   });
 
   updateHud();
