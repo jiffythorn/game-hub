@@ -525,6 +525,25 @@ the layer clicked the button without consuming the key. Stubbing out the
 layer's click and reverting the three pages makes all seven assertions fail, so
 the check is not vacuous.
 
+### 1 December 2026 — one Bingo, not two
+
+The hub carried two bingo tables playing the same core game. The richer one —
+patterns, stake and card count, a shared pot, a room jackpot, a pattern of the
+day and streak, solo levels, per-bot skill, restore codes, lobby and chat (3.9k
+lines against the classic page's 1.5k) — now ships as `games/bingo.html`.
+`scripts/build_bingo2.py` writes that page and `bingo.css` from `bingo-2/`,
+renaming the table to plain "Bingo" on the way out. `games/bingo-2.html`,
+`downloads/bingo-2.zip`, `bingo-2.css` and the second help entry are gone, and
+the classic page's caller and lobby code went with the file it lived in.
+
+The hub counts 16 games and Board 2; the help entry keeps the surviving table's
+rules and tips and now sorts under Board, where the hub card already put it.
+Saved data is untouched — the page keeps its `gh.bingo2.*` keys, so a player's
+points, streak and best carry straight over. Harness expectations moved from 17
+to 16 games, and the Escape check now closes the surviving page's panel.
+
+Checks: `node scripts/smoke.mjs` — PASS, 16 games at two viewports, no skips.
+
 ### Not verified
 
 - Tab-hidden pause is exercised by faking `visibilitychange` (this Chrome has no

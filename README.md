@@ -4,7 +4,7 @@ Play classic arcade and card games free in your browser — and **download them 
 
 No installs. No accounts. No ads. No tracking. Just HTML, CSS and vanilla JavaScript.
 
-**17 games** — arcade, puzzle, card and board — each with rules and tips built in.
+**16 games** — arcade, puzzle, card and board — each with rules and tips built in.
 
 **▶ Play now: <https://jiffythorn.github.io/game-hub/>**
 **💬 Guestbook: <https://jiffythorn.github.io/game-hub/chat.html>**
@@ -47,8 +47,7 @@ every message is a real GitHub Discussion you can moderate from the repo.
 | 🔴 **Four in a Row** | Click / tap a column | 7×6 board, 3 AI levels, 2-player mode |
 | 📦 **Crate Pusher** | Arrows / WASD / swipe | 8 original levels, undo, hints, move & push counters |
 | ♠️ **Blackjack** | Click / tap, H / S / D / N | 6-deck shoe, hit/stand/double, 3:2 naturals, saved bankroll |
-| 🎟️ **Bingo** | Click / tap to dab, `B` to claim | 75-ball caller, 5×5 cards with free centre, smart bots, **multiplayer rooms with invite links** |
-| 🎱 **Bingo 2** | Click / tap to dab, card tabs for extra cards | Second table: solo players and hosts pick any line, four corners, X, T, H, climbing ladder, bullseye or blackout plus a pattern of the day with a daily streak, 0–3 smart bots, 5-character room codes, lobby and in-game chat, **points with a card cost, a shared pot and a room jackpot**, a saved balance plus separate solo and room standings (gross, net and return on card costs), a daily streak with a bankable freeze earned from blackouts a seven-day history strip, and a nudge naming today's pattern when a banked freeze is waiting on it (snoozable until tomorrow) (carried in the restore code, with a warning when the carried run has already lapsed), restore codes and signed gift codes |
+| 🎱 **Bingo** | Click / tap to dab, card tabs for extra cards | Solo players and hosts pick any line, four corners, X, T, H, climbing ladder, bullseye or blackout plus a pattern of the day with a daily streak, 0–3 smart bots, 5-character room codes, lobby and in-game chat, **points with a card cost, a shared pot and a room jackpot**, a saved balance plus separate solo and room standings (gross, net and return on card costs), a daily streak with a bankable freeze earned from blackouts a seven-day history strip, and a nudge naming today's pattern when a banked freeze is waiting on it (snoozable until tomorrow) (carried in the restore code, with a warning when the carried run has already lapsed), restore codes and signed gift codes |
 | 🪲 **Thornlight** | Arrows / A D / drag | An original night-garden bug shooter: segmented thornworms that split when shot, bouncing thorn shards, breakable bloom pods, auto-fire, 3 lanterns and escalating waves |
 | 🔳 **Sudoku** | Click / tap a square, then a digit; arrows + 1–9 | Three freshly generated difficulties, pencil notes, three hints, undo, mistake counter, timer with saved bests per level, autosave and resume |
 | 🎴 **Chromaclash** | Click / tap a card, click the well to draw | An original hue-matching card game: 112 cards in four hues with shape marks, Jam, Loop, Toll, Swap, Prism and Prism Toll, SOLO last-card calls with a catch window, 1–3 smart bots, **private rooms with host-created 5-character codes and invite links**, lobby and in-game chat, bot takeover if a guest drops |
@@ -83,10 +82,8 @@ panel and the hub page.
 
 Every game is a single static page — there is no server and no build step.
 
-> Bingo and Bingo 2 work offline against bots. Their multiplayer rooms need
-> an internet connection, because players connect to each other directly.
-> The two tables keep separate saved names and rooms; Bingo 2 also tracks
-> its own best score.
+> Bingo works offline against bots. Its multiplayer rooms need an internet
+> connection, because players connect to each other directly.
 
 **Option 1 — grab the whole site**
 
@@ -125,7 +122,7 @@ python3 scripts/build_help.py       # help panels + help.html
 python3 scripts/build_downloads.py  # ZIPs, and stamps a new sw.js cache version
 ```
 
-Commit the regenerated ZIPs alongside your changes. Bingo 2 has one extra step
+Commit the regenerated ZIPs alongside your changes. Bingo has one extra step
 first (its page is generated from the upstream project):
 
 ```bash
@@ -171,13 +168,13 @@ checkboxes and notes. Software that changes how a game plays should update it.
 
 Bingo can be played alone or with friends. No account, no game server to run:
 
-- **Solo** — pick 0–5 bots. Bots track every line on their card, dab with
-  human-like reaction times, and shout bingo once a line is complete. There are
-  three speeds: *Casual* (slow and forgiving), *Sharp* (a fair race) and
-  *Ruthless* (spots a line almost instantly).
-- **Host a room** — you get a 4-character code plus an invite link. Whoever
-  opens the link lands in your lobby; you choose the bot count, difficulty and
-  call speed, then press start.
+- **Solo** — pick 0–3 bots and a pattern. Each bot has its own skill level, dab
+  with human-like reaction times, and call bingo once its pattern is done.
+  Levels unlock as you win, a pattern of the day rotates at midnight, and a
+  streak tracks consecutive days played.
+- **Host a room** — you get a 5-character code plus an invite link. Whoever
+  opens the link lands in your lobby; you choose the pattern, the stake, the
+  card count and the bots, then press start.
 - **Join a room** — type a friend's code, or just open the invite link.
 - **Room chat** — everyone in the room can talk while waiting and during a
   round. Guests' messages are relayed by the host, the same way game state is.
@@ -194,7 +191,7 @@ through Game Hub itself.
 
 ## Operator tools (local only)
 
-The local `tools/mint.html` signs Bingo 2 point grants. Open the file
+The local `tools/mint.html` signs Bingo point grants. Open the file
 directly — it has no dependencies and makes no network calls. It is ignored by
 git and is not published with the site.
 
@@ -207,16 +204,16 @@ git and is not published with the site.
 - **Caps:** promo 1,000 · operator 10,000 · prize 25,000 points per grant.
   Expiry runs from 1 hour to 90 days; a batch is up to 25 codes.
 - **Pairing:** copy the game snippet the page shows and paste it over
-  `const GRANT_KEY = null;` in `games/bingo-2.html`. Only that public key is
+  `const GRANT_KEY = null;` in `games/bingo.html`. Only that public key is
   trusted; the private key never leaves the tool.
-- **Output:** a copyable code, a `…bingo-2.html?gift=<code>` link, CSV with
+- **Output:** a copyable code, a `…bingo.html?gift=<code>` link, CSV with
   `code,role,points,issued,expires,gift_link`, and a built-in verifier for
   pasted codes (it flags tampering, over-cap amounts and expiry).
 - **Never deploy it.** The page is `noindex`, and
   `scripts/build_downloads.py` keeps `tools/` out of every ZIP. Anyone holding
   the private key can mint points, so keep it as private as a key.
 
-Bingo 2 does not consume grants yet — the redeem/claim path is the next step,
+Bingo does not consume grants yet — the redeem/claim path is the next step,
 so treat today's output as codes waiting for a verifier.
 
 ## Deploy
@@ -249,16 +246,15 @@ game-hub/
 │   ├── four-in-a-row.html
 │   ├── crate-pusher.html
 │   ├── blackjack.html
-│   ├── bingo.html
+│   ├── bingo.html             generated from bingo-2/index.html
 │   ├── chromaclash.html
 │   ├── sudoku.html
-│   ├── bingo-2.html           generated from bingo-2/index.html
 │   └── thornlight.html
 ├── bingo-2/                   upstream Bingo 2 project (tests, CI) — canonical source
 ├── downloads/                 generated ZIPs (do not edit by hand)
 ├── scripts/build_downloads.py rebuilds downloads/ + stamps sw.js
 ├── scripts/build_help.py      rebuilds help.html + in-game help panels
-├── scripts/build_bingo2.py    regenerates games/bingo-2.html from bingo-2/
+├── scripts/build_bingo2.py    regenerates games/bingo.html from bingo-2/
 ├── scripts/smoke.mjs          static + browser regression checks
 ├── sw.js                      runtime offline cache
 ├── manifest.webmanifest       installable web app

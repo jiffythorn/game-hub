@@ -55,7 +55,7 @@ function staticChecks() {
   const games = [...index.matchAll(/href="games\/([a-z0-9-]+)\.html"/g)].map((m) => m[1]);
   const unique = [...new Set(games)];
 
-  if (unique.length !== 17) fail('index.html', `expected 17 game links, found ${unique.length}`);
+  if (unique.length !== 16) fail('index.html', `expected 16 game links, found ${unique.length}`);
 
   const cards = [...index.matchAll(/<article class="card" data-cat="([a-z]+)">/g)].map((m) => m[1]);
   const counts = {};
@@ -517,7 +517,7 @@ async function checkPage(browser, slug, width, height, mobile, usesLayer) {
 
     const result = await playGame(session, label, mobile);
     if (result) touchResults.push({ slug, width, ...result });
-    const EXPECTS_TOUCH = ['2048', 'bingo', 'bingo-2', 'blackjack', 'chromaclash', 'four-in-a-row', 'memory', 'minefield', 'sudoku'];
+    const EXPECTS_TOUCH = ['2048', 'bingo', 'blackjack', 'chromaclash', 'four-in-a-row', 'memory', 'minefield', 'sudoku'];
     if (result && EXPECTS_TOUCH.includes(slug) && !result.moved) {
       fail(label, `touch did not change game state (${result.targets} target(s) probed)`);
     }
@@ -676,7 +676,7 @@ const OPEN_PANEL = `(() => {
 
 /* Pages that open with a panel: two that load the layer, one that also keeps
    its own Escape for pause, and the three that handle their own keys. */
-const ESCAPE_PAGES = ['snake', '2048', 'blocks', 'blackjack', 'bingo-2', 'chromaclash'];
+const ESCAPE_PAGES = ['snake', '2048', 'blocks', 'blackjack', 'bingo', 'chromaclash'];
 
 async function pressKey(session, key) {
   const vk = key === 'Escape' ? 27 : 0;

@@ -257,29 +257,8 @@ HELP: dict[str, dict] = {
     },
     "bingo": {
         "name": "Bingo",
-        "emoji": "🎟️",
-        "cat": "Cards",
-        "goal": "Dab the numbers as they are called and be the first to complete a line.",
-        "rules": [
-            "A 75-ball caller draws numbers from B, I, N, G and O; each letter owns 15 numbers.",
-            "Your card is 5×5 with a free centre square.",
-            "Dab a square when its number is called.",
-            "A line is any full row, column or diagonal; the free centre counts automatically.",
-            "Claim bingo when you have a line — the host checks that every number was really called.",
-            "Play solo against up to five bots, or host a room and invite friends by link.",
-        ],
-        "tips": [
-            "Keep your card in view and dab as the number is called; late dabs are easy to forget.",
-            "Track two lines that share the centre — one dab can complete either.",
-            "On a new card, scan for the rows with the most numbers already called.",
-            "Room codes are 4 characters and can be shared as an invite link.",
-        ],
-        "controls": "Click or tap to dab · B to claim bingo · rooms need internet for multiplayer",
-    },
-    "bingo-2": {
-        "name": "Bingo 2",
         "emoji": "🎱",
-        "cat": "Cards",
+        "cat": "Board",
         "goal": "Complete the round's pattern before the other seats and take a share of the pot.",
         "rules": [
             "Choose a table stake and up to three cards; the ante is stake × cards for every seat.",
@@ -295,6 +274,7 @@ HELP: dict[str, dict] = {
             "On blackout, budget your calls: the last squares are the expensive ones.",
             "Play the daily pattern to build a streak; a blackout earns a streak freeze.",
             "Restore codes move your points and record to another browser. Treat them like a password.",
+            "Rooms use 5-character codes; the host sets the pattern and the bots, and every seat antes into the same pot.",
         ],
         "controls": "Click or tap to dab · card tabs for extra cards · 5-character room codes for friends",
     },
@@ -492,7 +472,7 @@ def build_hub() -> None:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Play — Rules, Tips &amp; Tricks for Every Game | Game Hub</title>
-<meta name="description" content="Rules, controls, tips and tricks for all 17 Game Hub games: Snake, Brick Breaker, Paddle Duel, Flappy, Memory, Minefield, 2048, Block Drop, Star Swarm, Four in a Row, Crate Pusher, Blackjack, Bingo, Bingo 2, Chromaclash, Thornlight and Sudoku.">
+<meta name="description" content="Rules, controls, tips and tricks for all 16 Game Hub games: Snake, Brick Breaker, Paddle Duel, Flappy, Memory, Minefield, 2048, Block Drop, Star Swarm, Four in a Row, Crate Pusher, Blackjack, Bingo, Chromaclash, Thornlight and Sudoku.">
 <meta name="theme-color" content="#0a0d14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 <link rel="stylesheet" href="style.css">

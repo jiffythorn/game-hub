@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate the Game Hub copy of Bingo 2 from the upstream project in bingo-2/.
+"""Generate the Game Hub copy of Bingo from the upstream project in bingo-2/.
 
 bingo-2/ is the canonical source (it has its own tests and CI). The site page
-games/bingo-2.html and the shared copy of its stylesheet are generated from it
-so the two cannot drift apart again.
+games/bingo.html and the shared copy of its stylesheet, bingo.css, are generated
+from it so the two cannot drift apart again.
 
 Run:  python3 scripts/build_bingo2.py
 Then: python3 scripts/build_help.py && python3 scripts/build_downloads.py
@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "bingo-2"
-TARGET_HTML = ROOT / "games" / "bingo-2.html"
-TARGET_CSS = ROOT / "bingo-2.css"
+TARGET_HTML = ROOT / "games" / "bingo.html"
+TARGET_CSS = ROOT / "bingo.css"
 
 NAV = """<header class="nav">
   <a class="brand" href="../index.html"><span class="logo">🎮</span> Game Hub</a>
@@ -30,7 +30,7 @@ NAV = """<header class="nav">
   <a class="btn btn-primary btn-sm" href="../index.html#games">← Arcade</a>
 </header>"""
 
-TITLE = "Bingo 2 — Game Hub"
+TITLE = "Bingo — Game Hub"
 
 
 def build_page() -> str:
@@ -51,19 +51,23 @@ def build_page() -> str:
 
     replacements = [
         ('href="style.css"', 'href="../style.css"'),
-        ('href="bingo-2.css"', 'href="../bingo-2.css"'),
-        ('href="downloads/bingo-2.zip"', 'href="../downloads/bingo-2.zip"'),
+        ('href="bingo-2.css"', 'href="../bingo.css"'),
+        ('href="downloads/bingo-2.zip"', 'href="../downloads/bingo.zip"'),
         ('href="terms.html"', 'href="../terms.html"'),
-        ('href="index.html"', 'href="bingo-2.html"'),
+        ('href="index.html"', 'href="bingo.html"'),
     ]
     for old, new in replacements:
         text = text.replace(old, new)
+
+    # Game Hub carries this table as plain "Bingo"; the upstream project keeps
+    # its own name.
+    text = text.replace("Bingo 2", "Bingo")
 
     return text
 
 
 def main() -> None:
-    print("Building Bingo 2 site copy…")
+    print("Building Bingo site copy…")
     TARGET_HTML.write_text(build_page(), encoding="utf-8")
     shutil.copyfile(SOURCE / "bingo-2.css", TARGET_CSS)
     print(f"  games/{TARGET_HTML.name}")

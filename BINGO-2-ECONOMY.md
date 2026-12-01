@@ -617,7 +617,7 @@ sig     = ECDSA P-256 / SHA-256 over "<v>.<role>.<payload>"
 
 | Channel | How | Notes |
 |---|---|---|
-| **Gift link** | `…/bingo-2.html?gift=GH2G.…` auto-claims on load, shows "+500 credits from the host", then `history.replaceState` strips the parameter | A refresh must not re-claim; strip the param before anything else runs |
+| **Gift link** | `…/bingo.html?gift=GH2G.…` auto-claims on load, shows "+500 credits from the host", then `history.replaceState` strips the parameter | A refresh must not re-claim; strip the param before anything else runs |
 | **Promo code** | field in the Wallet panel; case-insensitive, hyphens ignored | Also strips spaces people paste in from chat |
 | **Welcome pack** | first load, no code: 500 credits + a "how credits work" card | Costs nothing, converts the curious into players |
 | **In-room grant** | host → seat: `{t:'grant', to, amount, note}` | The host is already authoritative, so this needs no signature. This is the "tip the room during a stream" lever |
@@ -676,8 +676,8 @@ stopped.
 
 | Phase | Work | Files | Risk |
 |---|---|---|---|
-| **P1 — Wallet + pot** | `credits` on each seat, lobby stake/cards selects, host debit + pot, call budget, ranked payouts, pot ticker, end-of-round payout panel, wallet module + restore code (§6.2) | `games/bingo-2.html`, `bingo-2.css`, `style.css` (HUD chips) | medium: touches `hostStartRound`, `endRoomRound`, `hostOnData`, `guestOnData` |
-| **P1.5 — Grants** | signed grant tokens, `?gift=` auto-claim, redeem field, local claim ledger, welcome pack, host tip, `tools/mint.html` + builder exclude | `games/bingo-2.html`, `bingo-2.css`, `tools/mint.html`, `scripts/build_downloads.py` | low, but needs the wallet first |
+| **P1 — Wallet + pot** | `credits` on each seat, lobby stake/cards selects, host debit + pot, call budget, ranked payouts, pot ticker, end-of-round payout panel, wallet module + restore code (§6.2) | `games/bingo.html`, `bingo.css`, `style.css` (HUD chips) | medium: touches `hostStartRound`, `endRoomRound`, `hostOnData`, `guestOnData` |
+| **P1.5 — Grants** | signed grant tokens, `?gift=` auto-claim, redeem field, local claim ledger, welcome pack, host tip, `tools/mint.html` + builder exclude | `games/bingo.html`, `bingo.css`, `tools/mint.html`, `scripts/build_downloads.py` | low, but needs the wallet first |
 | **P2 — Jackpot** | Seed/contribution/reset, trigger by call count, room-bar ticker, rollover across rounds | above | low |
 | **P3 — Bankroll guardrails** | Daily ladder, broke top-up, `gh.bingo2.econ` persistence, HUD chips | above | low |
 | **P4 — Daily Table** | Seeded PRNG from date, fixed 5-round run, score + share string, local history | above | low, self-contained |
