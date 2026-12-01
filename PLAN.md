@@ -94,7 +94,7 @@ credits, pot-funded wins, retention) and what could be built into Bingo 2.
 **Status: research + design proposal only. Nothing implemented, no code
 changed.** The full write-up — market findings with sources, the legal line on
 purchasable/redeemable credits, the proposed credit/pot economy with numbers,
-and a phased build plan — is in [`BINGO-2-ECONOMY.md`](BINGO-2-ECONOMY.md).
+and a phased build plan — is in [`BINGO-ECONOMY.md`](BINGO-ECONOMY.md).
 
 Headline conclusions, for a session that cannot open the doc:
 
@@ -124,7 +124,7 @@ Headline conclusions, for a session that cannot open the doc:
 
 ### Implemented: points, tables, pot and jackpot (2026-11-07)
 
-Phases 1 and 2 of [`BINGO-2-ECONOMY.md`](BINGO-2-ECONOMY.md) are built.
+Phases 1 and 2 of [`BINGO-ECONOMY.md`](BINGO-ECONOMY.md) are built.
 
 **Files:** `games/bingo-2.html`, `bingo-2.css`, `downloads/*.zip` (regenerated).
 

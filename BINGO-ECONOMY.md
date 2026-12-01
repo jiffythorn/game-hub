@@ -1,13 +1,18 @@
-# Bingo 2 — credits, pots and what actually brings players back
+# Bingo — credits, pots and what actually brings players back
 
 > **Terminology note (2026-11-07).** This is the research/design document and
 > keeps the industry word *credits* for the apps it surveys. The shipped build
 > calls its currency **points**: score tokens with no cash value, used for card
 > costs, the pot and a leaderboard record (games, wins, points earned) that
 > travels with the player via the restore code. Nothing can be bought, sold or
-> redeemed, and no real money is involved anywhere.
+> redeemed, and no real money is involved anywhere. Storage keys keep the
+> upstream `gh.bingo2.*` prefix, so points, streaks and bests saved before the
+> rename still load in `games/bingo.html`.
 
-Research + design proposal, 2026-11-07. **Nothing here is implemented yet.**
+Research + design proposal, 2026-11-07. **Status:** much of this is now the
+shipped table — points, stake tiers, the pot, the call budget, the jackpot,
+restore codes and signed grants — so read the sections below as the reasoning
+behind `games/bingo.html`, not as a wish list. `PLAN.md` records what is built.
 
 Goal: work out how the games people spend money on actually structure
 credits, pots and return visits, then decide what fits a static, no-account,
@@ -238,11 +243,11 @@ don't budget retention on it.
 
 ---
 
-## 4. What this means for Bingo 2 (design)
+## 4. What this means for Bingo (design)
 
 ### 4.1 Why this game is a good fit
 
-Bingo 2 already has the hard part: the **host is authoritative**. `roomPlayers`
+Bingo already has the hard part: the **host is authoritative**. `roomPlayers`
 holds every seat's `card`, `wins` and `connected`; every guest daub goes through
 `hostOnData` → `hostDaub`, which validates the ball was called and the cell
 exists. Adding `credits` to that seat record gives us a canonical ledger that a
@@ -276,7 +281,7 @@ table playing instead of churning after the first line.
 | Piece | Value | Notes |
 |---|---|---|
 | Starting bankroll | **1,000 credits** | enough for ~2 sessions at the low table |
-| Tables | **Practice (0) · Bronze 10 · Silver 50 · Gold 250 · High Roller 1,000** | stake = price per card |
+| Tables | **Practice (0) · Bronze 10 · Silver 50 · Gold 250 · Champion 1,000** | stake = price per card |
 | Cards per round | 1–3, bought in the lobby | mirrors "credits for more cards" |
 | Room rake | **6%** of the pot | the sink. Half funds the jackpot, half is deleted |
 | Payout | 55 / 25 / 12, remainder → jackpot | never winner-take-all |
@@ -295,7 +300,7 @@ small doses, corrosive if the bot is good. Rules:
 
 - Bots ante like players. **Their winnings are deleted, never transferred.**
 - Bots only appear in rooms the host marks as practice-on-bots, and never at
-  Gold/High Roller with humans.
+  Champion with humans.
 - Tune the bot tiers to lose slightly more than they win at low stakes
   (`Casual` ≈ 0.8 of a human's daub accuracy) and cap the leak: if a session's
   net bot contribution exceeds ~200 credits, bots stop winning (their claims
@@ -314,7 +319,7 @@ small doses, corrosive if the bot is good. Rules:
    jackpot, duplicates → 15 credits, full set → 2,500 + a dauber.
 3. **Cosmetics.** Daubers (dots/stars/hearts/flames), card felts, name badges.
    Broadcast the dauber id in `start`/`daub` so guests see each other's marks.
-4. **Daily ladder + top-up** in localStorage (`gh.bingo2.econ`), shown as a
+4. **Daily ladder + top-up** in localStorage (`gh.bingo2.wallet`), shown as a
    chip in the HUD, works in solo and offline.
 5. **Nightly link game.** Host announces "next round starts at :00" — a shared
    clock is enough, no coordination needed. Free entry, jackpot-only pot.
@@ -561,14 +566,14 @@ strictly better: same benefit, no identity.
 
 - Wallet module used by both solo and rooms: `loadWallet()`,
   `saveWallet()`, `clampWallet()`, `exportCode()`, `importCode()`.
-- Key `gh.bingo2.econ`, next to the existing `gh.bingo2.best` / `gh.bingo2.name`.
+- Key `gh.bingo2.wallet`, next to the existing `gh.bingo2.best` / `gh.bingo2.name`.
 - HUD chip for credits; a Wallet panel in the room modal with **Copy save code**,
   **Restore from code**, **Forget wallet**.
 - At the end of a room round the host broadcasts each seat's payout; the guest
   writes it to its own wallet. Mid-round, the host ledger is authoritative and
   the save code is irrelevant.
 - Consequence worth stating plainly: **table tiers are honour-system.** A guest
-  can claim any bankroll, so "High Roller" gates access on honesty, not on
+  can claim any bankroll, so "Champion" gates access on honesty, not on
   credits. Either accept that (it is fine — nothing is at stake) or drop the
   bankroll requirement and keep the tiers purely as stake sizes.
 
@@ -672,14 +677,16 @@ stopped.
 - Gift link claims show the amount and expiry in the toast, and never overwrite
   an existing balance — they add.
 
-## 8. Build plan (proposed, not started)
+## 8. Build plan
+
+Status per phase lives in `PLAN.md`; the table is the shape of the work.
 
 | Phase | Work | Files | Risk |
 |---|---|---|---|
 | **P1 — Wallet + pot** | `credits` on each seat, lobby stake/cards selects, host debit + pot, call budget, ranked payouts, pot ticker, end-of-round payout panel, wallet module + restore code (§6.2) | `games/bingo.html`, `bingo.css`, `style.css` (HUD chips) | medium: touches `hostStartRound`, `endRoomRound`, `hostOnData`, `guestOnData` |
 | **P1.5 — Grants** | signed grant tokens, `?gift=` auto-claim, redeem field, local claim ledger, welcome pack, host tip, `tools/mint.html` + builder exclude | `games/bingo.html`, `bingo.css`, `tools/mint.html`, `scripts/build_downloads.py` | low, but needs the wallet first |
 | **P2 — Jackpot** | Seed/contribution/reset, trigger by call count, room-bar ticker, rollover across rounds | above | low |
-| **P3 — Bankroll guardrails** | Daily ladder, broke top-up, `gh.bingo2.econ` persistence, HUD chips | above | low |
+| **P3 — Bankroll guardrails** | Daily ladder, broke top-up, `gh.bingo2.wallet` persistence, HUD chips | above | low |
 | **P4 — Daily Table** | Seeded PRNG from date, fixed 5-round run, score + share string, local history | above | low, self-contained |
 | **P5 — Album + daubers** | Drop table, album screen, cosmetic purchase, dauber broadcast | above | medium (UI surface) |
 | **P6 — Reactions + polish** | Chat emote row, "next round" in the end overlay, mobile pass | above | low |
@@ -692,10 +699,10 @@ harness described in `PLAN.md` (ad hoc, recreate it in `/tmp`).
 
 1. Call budget + multiple bingos (recommended, Blitz-like) or keep "first line
    wins" as the default and treat the budget as a separate room mode?
-2. Should the daily ladder and album be shared between Bingo and Bingo 2, or
-   stay separate like the saved names?
-3. Do we want the High Roller table at all on a site aimed at casual players?
-   It only matters if the stake ladder is what makes the pot feel real.
+2. Should the daily ladder and album use the game's own keys (as the saved name
+   and best score do), or a shared Game Hub key?
+3. Is the Champion (1,000) table worth keeping on a site aimed at casual
+   players? It only matters if the stake ladder is what makes the pot feel real.
 4. Is a "Nightly link game" worth a shared wall clock, or is the Daily Table
    enough of an appointment?
 5. Grants: are signed tokens enough, or do we stand up the little Worker so a
