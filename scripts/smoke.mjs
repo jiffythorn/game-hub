@@ -761,6 +761,36 @@ async function escapeCheck(browser) {
       await browser.send('Target.closeTarget', { targetId }).catch(() => {});
     }
   }
+
+  /* A round that ended is not a paused one: Escape has to close a result panel
+     too. Snake is left to run into the wall, so the "Game over" panel is
+     reached by playing rather than by opening it from the test, and the check
+     reads the title first to be sure it is not the pause panel. */
+  const { session, targetId } = await newPage(browser, 1280, 800, false);
+  try {
+    await load(session, `${ORIGIN}/games/snake.html`);
+    await evaluate(session, `document.querySelector('#startBtn').click()`);
+    let shown = { showing: false, title: '' };
+    for (let i = 0; i < 40; i++) {
+      await sleep(250);
+      shown = await evaluate(session, OPEN_PANEL);
+      if (/game over/i.test(shown.title)) break;
+    }
+    if (!/game over/i.test(shown.title)) {
+      fail('Escape closes the top panel', `snake: never reached a game over (panel: "${shown.title}")`);
+    } else {
+      await pressKey(session, 'Escape');
+      await sleep(400);
+      const after = await evaluate(session, OPEN_PANEL);
+      if (after.showing) fail('Escape closes the top panel', `snake: "Game over" still open after Escape`);
+      else note('Escape closes the top panel: snake "Game over" (a lost round, not a pause) → closed');
+    }
+  } catch (err) {
+    fail('Escape closes the top panel', `snake game over: ${String(err).slice(0, 160)}`);
+  } finally {
+    session.close();
+    await browser.send('Target.closeTarget', { targetId }).catch(() => {});
+  }
 }
 
 async function offlineCheck(browser) {

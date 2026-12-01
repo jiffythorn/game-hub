@@ -548,6 +548,14 @@ That is the only panel the harness shows for a game rather than reaching it
 through play. Stubbing the layer's Escape makes ten assertions fail
 (`"Ready?" still open after Escape`), so the wider check is not vacuous either.
 
+**And the panel after a round**, not just the one before it: Snake is played with
+no input until it runs into the wall, and Escape must close the resulting
+`"Game over"` panel. The check reads the panel title first, so a page that
+quietly turned its end panel into a pause would fail rather than pass, and the
+same run covers Minefield's `"Boom!"` — a lost round on a page that starts
+straight into play. Those two are the end panels reached by playing; the rest
+open with one.
+
 ### 1 December 2026 — one Bingo, not two
 
 The hub carried two bingo tables playing the same core game. The richer one —
