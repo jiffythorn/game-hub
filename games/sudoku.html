@@ -614,8 +614,8 @@
     /* The restored board counts from where it stopped: the clock used to wait
        for the next move, so reloading the page banked the time in between. A
        page opened in a background tab starts counting when it is shown. */
-    clockWasRunning = document.hidden;
-    if (!document.hidden) startClock();
+    if (document.hidden) clockWasRunning = true;
+    else startClock();
     note('Resumed your ' + LEVELS[difficulty].label.toLowerCase() + ' puzzle from this browser.');
   } else {
     newGame('medium');

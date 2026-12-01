@@ -738,58 +738,50 @@ async function escapeCheck(browser) {
       if (after.showing) fail('Escape closes the top panel', `${slug}: "${before.title}" still open after Escape`);
       else note(`Escape closes the top panel: ${slug} "${before.title}" → closed`);
 
-      if (slug !== 'blocks') continue;
-      // No panel is open now, so Escape belongs to the page again: it pauses,
-      // and the next press resumes once (the shared handler consumes the key,
-      // so the page's own Escape cannot pause it straight back on).
-      await pressKey(session, 'Escape');
-      await sleep(350);
-      const paused = await evaluate(session, OPEN_PANEL);
-      if (!/paused/i.test(paused.title)) {
-        fail('Escape closes the top panel', `blocks: Escape no longer pauses (panel: "${paused.title}")`);
-        continue;
+      if (slug === 'blocks') {
+        // No panel is open now, so Escape belongs to the page again: it pauses,
+        // and the next press resumes once (the shared handler consumes the key,
+        // so the page's own Escape cannot pause it straight back on).
+        await pressKey(session, 'Escape');
+        await sleep(350);
+        const paused = await evaluate(session, OPEN_PANEL);
+        if (!/paused/i.test(paused.title)) {
+          fail('Escape closes the top panel', `blocks: Escape no longer pauses (panel: "${paused.title}")`);
+          continue;
+        }
+        await pressKey(session, 'Escape');
+        await sleep(350);
+        const resumed = await evaluate(session, OPEN_PANEL);
+        if (resumed.showing) fail('Escape closes the top panel', 'blocks: Escape on a paused game left the panel open');
+        else note('Escape closes the top panel: blocks pauses, then resumes, one press each');
       }
-      await pressKey(session, 'Escape');
-      await sleep(350);
-      const resumed = await evaluate(session, OPEN_PANEL);
-      if (resumed.showing) fail('Escape closes the top panel', 'blocks: Escape on a paused game left the panel open');
-      else note('Escape closes the top panel: blocks pauses, then resumes, one press each');
+
+      if (slug !== 'snake') continue;
+      /* A round that ended is not a paused one. The Escape above pressed the
+         ready panel's own Start button, so this page is already playing and
+         runs into the wall on its own; the title is read first, so a page that
+         turned its end panel into a pause fails instead of passing. */
+      const deadline = Date.now() + 8000;
+      let over = await evaluate(session, OPEN_PANEL);
+      while (!/game over/i.test(over.title) && Date.now() < deadline) {
+        await sleep(250);
+        over = await evaluate(session, OPEN_PANEL);
+      }
+      if (!/game over/i.test(over.title)) {
+        fail('Escape closes the top panel', `snake: never reached a game over (panel: "${over.title}")`);
+      } else {
+        await pressKey(session, 'Escape');
+        await sleep(400);
+        const closed = await evaluate(session, OPEN_PANEL);
+        if (closed.showing) fail('Escape closes the top panel', 'snake: "Game over" still open after Escape');
+        else note('Escape closes the top panel: snake "Game over" (a lost round, not a pause) → closed');
+      }
     } catch (err) {
       fail('Escape closes the top panel', `${slug}: ${String(err).slice(0, 160)}`);
     } finally {
       session.close();
       await browser.send('Target.closeTarget', { targetId }).catch(() => {});
     }
-  }
-
-  /* A round that ended is not a paused one: Escape has to close a result panel
-     too. Snake is left to run into the wall, so the "Game over" panel is
-     reached by playing rather than by opening it from the test, and the check
-     reads the title first to be sure it is not the pause panel. */
-  const { session, targetId } = await newPage(browser, 1280, 800, false);
-  try {
-    await load(session, `${ORIGIN}/games/snake.html`);
-    await evaluate(session, `document.querySelector('#startBtn').click()`);
-    let shown = { showing: false, title: '' };
-    for (let i = 0; i < 40; i++) {
-      await sleep(250);
-      shown = await evaluate(session, OPEN_PANEL);
-      if (/game over/i.test(shown.title)) break;
-    }
-    if (!/game over/i.test(shown.title)) {
-      fail('Escape closes the top panel', `snake: never reached a game over (panel: "${shown.title}")`);
-    } else {
-      await pressKey(session, 'Escape');
-      await sleep(400);
-      const after = await evaluate(session, OPEN_PANEL);
-      if (after.showing) fail('Escape closes the top panel', `snake: "Game over" still open after Escape`);
-      else note('Escape closes the top panel: snake "Game over" (a lost round, not a pause) → closed');
-    }
-  } catch (err) {
-    fail('Escape closes the top panel', `snake game over: ${String(err).slice(0, 160)}`);
-  } finally {
-    session.close();
-    await browser.send('Target.closeTarget', { targetId }).catch(() => {});
   }
 }
 
