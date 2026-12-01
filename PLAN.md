@@ -490,6 +490,18 @@ counts the pages that announce rather than trusting one of them, so `b6f3375`'s
 7 of 17 HUD pages is a skip, while stripping `aria-live` from one page of a
 compliant tree still fails.
 
+**1 December 2026:** that count is pinned to the HUD pages instead of tested as
+a share of them. Every HUD page announces, so a tree that loses one page fails
+and so does one that loses most of them — the old "more than half announce"
+threshold skipped precisely the mass regression, because a hub that had lost
+over half its announcements looked like one that never had them. The "tree
+predates the pass" skip is gone for the same reason: a count cannot tell a hub
+that lost its announcements from one that never had them, and any allowance for
+a tree "like the old one" is the hole at a different threshold. A pre-pass
+checkout such as `b6f3375` (7 of 17 HUD pages) is now red, which costs nothing
+it did not already cost: that tree fails the 16-game pin that arrived with the
+bingo merge anyway.
+
 ### 30 November 2026 — the timed games stop with the tab
 
 Sudoku, Minefield and Memory counted wall-clock time, so backgrounding the tab

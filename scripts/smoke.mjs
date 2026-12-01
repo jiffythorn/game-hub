@@ -69,10 +69,11 @@ function staticChecks() {
     if (shown !== actual) fail('index.html', `filter "${cat}" says ${shown}, cards say ${actual}`);
   }
 
-  // HUD announcements arrive with the accessibility pass, so a checkout from
-  // before it has bare HUDs: that is the tree's state, not a regression. One
-  // compliant page (Sudoku shipped with one) is not the feature, but dropping
-  // the announcement from a page in a compliant tree still fails below.
+  // Every HUD page announces its numbers, so the count is pinned to the pages
+  // rather than tested as a share of them: one page losing its announcement
+  // fails, and so does a sweep over most of the hub. A share test ("more than
+  // half still announce") skipped exactly that sweep, because a hub that had
+  // lost over half its announcements looked like one that never had them.
   const pages = new Map();
   for (const slug of unique) {
     const page = path.join(ROOT, 'games', `${slug}.html`);
@@ -80,9 +81,8 @@ function staticChecks() {
   }
   const hudPages = [...pages.values()].filter((html) => html.includes('class="hud"'));
   const liveHudPages = hudPages.filter((html) => html.includes('aria-live'));
-  const announcesHuds = liveHudPages.length * 2 > hudPages.length;
-  if (!announcesHuds) {
-    skip(`HUD aria-live: ${liveHudPages.length} of ${hudPages.length} HUD pages announce, HUD check skipped`);
+  if (liveHudPages.length !== hudPages.length) {
+    fail('HUD aria-live', `${liveHudPages.length} of ${hudPages.length} HUD pages announce, expected all of them`);
   }
 
   for (const slug of unique) {
@@ -105,7 +105,7 @@ function staticChecks() {
     if (usesLayer && !html.includes('src="game-ui.js"')) fail(slug, 'uses the shared layer without loading it');
     if (!usesLayer && html.includes('src="game-ui.js"')) fail(slug, 'loads the shared layer but uses none of it');
     if (!html.includes(`href="../downloads/${slug}.zip"`)) fail(slug, 'no download button');
-    if (announcesHuds && html.includes('class="hud"') && !html.includes('aria-live')) fail(slug, 'HUD has no aria-live');
+    if (html.includes('class="hud"') && !html.includes('aria-live')) fail(slug, 'HUD has no aria-live');
     if (!html.includes('href="../help.html#game-')) fail(slug, 'help panel has no link to its help entry');
   }
 
