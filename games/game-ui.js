@@ -27,15 +27,17 @@
     }
   };
 
-  /* The page passes its own pause; a game that is not running ignores it. */
-  GH.onHidden = function (pause) {
+  /* The page passes its own pause; a game that is not running ignores it.
+     The optional resume runs when the tab comes back, so a page that stops a
+     clock can start it again from the same hook instead of adding a listener. */
+  GH.onHidden = function (pause, resume) {
     if (typeof pause !== 'function') return;
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) return;
       try {
-        pause();
+        if (document.hidden) pause();
+        else if (typeof resume === 'function') resume();
       } catch (err) {
-        /* nothing to pause */
+        /* nothing to pause or resume */
       }
     });
   };

@@ -233,11 +233,10 @@
     if (!running) return;
     stopClock();
     paused = true;
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden || !paused) return;
+  }, () => {
+    if (!paused) return;
     paused = false;
-    if (started) startClock();
+    startClock();
   });
 
   $('diff').addEventListener('change', e => {

@@ -406,9 +406,11 @@ and do not load it:
 
 - `GH.readJSON` / `GH.readNumber` — guarded storage access, so a corrupted or
   older value falls back instead of throwing on load.
-- `GH.onHidden(fn)` — auto-pause when the tab loses focus. Wired to Snake,
+- `GH.onHidden(pause, resume?)` — auto-pause when the tab loses focus, and
+  with the optional `resume` start again when it comes back. Wired to Snake,
   Paddle Duel, Brick Breaker, Flappy, Block Drop, Swarm, Thornlight and Bingo
-  (the caller stops; the player resumes manually).
+  (the caller stops; the player resumes manually); Sudoku, Minefield and
+  Memory pass a resume so their clock counts again without a second listener.
 - Overlay focus — when an `.overlay` opens, focus moves to its first action and
   returns to the previous element when it closes; Escape resumes a paused game.
   HUD values carry `aria-live="polite"` on every page.
@@ -524,6 +526,15 @@ next press and resume once on the press after — the case that would break if
 the layer clicked the button without consuming the key. Stubbing out the
 layer's click and reverting the three pages makes all seven assertions fail, so
 the check is not vacuous.
+
+**Later the same day**, the check walks every game in the index rather than
+six: each page's top panel must close on a real Escape press. Sudoku and
+Minefield start straight into play, so the harness opens a panel first —
+Minefield's by clicking until a mine ends the round, Sudoku's by showing its
+own overlay, because a solved grid cannot be produced from outside the page.
+That is the only panel the harness shows for a game rather than reaching it
+through play. Stubbing the layer's Escape makes ten assertions fail
+(`"Ready?" still open after Escape`), so the wider check is not vacuous either.
 
 ### 1 December 2026 — one Bingo, not two
 

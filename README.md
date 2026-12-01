@@ -274,8 +274,10 @@ game-hub/
    `python3 scripts/build_help.py` — it fills the in-game panel and
    `help.html`, and adds the missing nav link.
 4. Use `GH.readJSON` / `GH.readNumber` for saved values instead of raw
-   `JSON.parse(localStorage…)`, and call `GH.onHidden(pauseFn)` if the game has
-   a pause. Loading `game-ui.js` is only worth it if the page uses one of those
+   `JSON.parse(localStorage…)`, and call `GH.onHidden(pauseFn, resumeFn)` if the
+   game has a pause — the resume is optional, and the games that stop a clock
+   on hide pass one so it counts again when the tab returns. Loading
+   `game-ui.js` is only worth it if the page uses one of those
    (the smoke test fails a page that loads it and calls nothing).
 5. Run `python3 scripts/build_downloads.py`, add the ZIP card and README row,
    then `node scripts/smoke.mjs mygame` until it passes.

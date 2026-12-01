@@ -546,14 +546,11 @@ async function checkPage(browser, slug, width, height, mobile, usesLayer) {
   }
 }
 
-function hasTabPause() {
-  const page = path.join(ROOT, 'games', 'snake.html');
-  return existsSync(page) && readFileSync(page, 'utf8').includes('GH.onHidden');
-}
-
-function hasClockPause() {
-  const page = path.join(ROOT, 'games', 'sudoku.html');
-  return existsSync(page) && readFileSync(page, 'utf8').includes('GH.onHidden');
+/* Pages that stop themselves when the tab hides do it through the shared
+   layer; if one stops using it, its pause checks are skipped, not failed. */
+function hasOnHidden(page) {
+  const file = path.join(ROOT, 'games', page);
+  return existsSync(file) && readFileSync(file, 'utf8').includes('GH.onHidden');
 }
 
 /* The timed games: how to get each clock counting. */
@@ -579,7 +576,7 @@ function hasServiceWorker() {
 }
 
 async function pauseCheck(browser) {
-  if (!hasTabPause()) {
+  if (!hasOnHidden('snake.html')) {
     skip('tab-hidden pause: games/snake.html has no tab-pause hook in this tree');
     return;
   }
@@ -633,7 +630,7 @@ async function setTabHidden(session, hidden) {
 /* A hidden tab must not cost the player time: the clock has to stop with the
    tab and start again when it is shown. */
 async function clockPauseCheck(browser) {
-  if (!hasClockPause()) {
+  if (!hasOnHidden('sudoku.html')) {
     skip('clock pause: games/sudoku.html pauses no clock in this tree');
     return;
   }
@@ -645,9 +642,12 @@ async function clockPauseCheck(browser) {
       await evaluate(session, start);
       const atStart = await evaluate(session, read);
       await sleep(1500);
+      await setTabHidden(session, true);
+      /* Read `before` with the tab already hidden: a tick that lands while the
+         hide is in flight is the tab's last visible tick, not proof that the
+         clock ignored the tab. */
       const before = await evaluate(session, read);
       if (before === atStart) fail('clock pause', `${slug}: clock never started (stuck at "${atStart}")`);
-      await setTabHidden(session, true);
       await sleep(1700);
       const whileHidden = await evaluate(session, read);
       await setTabHidden(session, false);

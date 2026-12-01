@@ -595,14 +595,15 @@
   });
 
   window.addEventListener('beforeunload', saveGame);
-  GH.onHidden(pauseClock);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      saveGame();
-    } else if (clockWasRunning && !solved) {
-      clockWasRunning = false;
-      startClock();
-    }
+  /* Hide: save the board and stop the clock. Show: count again only if the tab
+     stopped it — a solved board has no timer left to restart. */
+  GH.onHidden(() => {
+    saveGame();
+    pauseClock();
+  }, () => {
+    if (!clockWasRunning) return;
+    clockWasRunning = false;
+    startClock();
   });
 
   /* ---------- boot ---------- */

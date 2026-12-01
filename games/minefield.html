@@ -328,11 +328,12 @@
     if (k === 'f') { e.preventDefault(); setFlagMode(!flagMode); }
   });
 
-  GH.onHidden(pauseClock);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden || !clockWasRunning) return;
+  /* Show: count again only if the tab stopped the clock; a boom or a cleared
+     field has already cleared it, so there is nothing to restart. */
+  GH.onHidden(pauseClock, () => {
+    if (!clockWasRunning) return;
     clockWasRunning = false;
-    if (!dead && !won) startClock();
+    startClock();
   });
 
   window.addEventListener('resize', () => { if (L) sizeCells(); });
