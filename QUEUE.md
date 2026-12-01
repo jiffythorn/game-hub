@@ -35,7 +35,7 @@ Working queue from the review pass. `[x]` = done and verified, `[~]` = partial
 ## 6. Accessibility pass
 - [x] `aria-live="polite"` on HUD values (all 17)
 - [x] Overlays take focus on open and restore it on close
-- [x] Escape presses the topmost panel's own button everywhere: a paused game resumes, an intro or result panel starts the next round, and Bingo 2, Blackjack and Chromaclash (which keep their own keys) close theirs too
+- [x] Escape presses the topmost panel's own button on all 16 pages: a paused game resumes, an intro or result panel starts the next round, Bingo, Blackjack and Chromaclash (which keep their own keys) close theirs too, and the harness opens a panel on Sudoku and Minefield (which start straight into play) so theirs is proven as well
 
 ## 7. Discoverability
 - [x] Filter counts computed from the cards at runtime

@@ -674,9 +674,26 @@ const OPEN_PANEL = `(() => {
   return { showing: !!panel, title: panel ? ((panel.querySelector('h2') || {}).textContent || '') : '' };
 })()`;
 
-/* Pages that open with a panel: two that load the layer, one that also keeps
-   its own Escape for pause, and the three that handle their own keys. */
-const ESCAPE_PAGES = ['snake', '2048', 'blocks', 'blackjack', 'bingo', 'chromaclash'];
+/* Every game page: the shared layer closes the top panel on Escape, and the
+   pages that keep their own keys (Bingo, Blackjack, Chromaclash) do the same.
+   Two pages start straight into play, so their panel only appears at the end of
+   a round and the harness opens one first — Minefield's for real, Sudoku's
+   directly, because a solved grid cannot be produced from outside the page. */
+const PANEL_SETUP = {
+  minefield: `(() => {
+    const cells = [...document.querySelectorAll('#grid .cell')];
+    for (const cell of cells) {
+      cell.click();
+      if (document.querySelector('.overlay.show')) return 'boom';
+    }
+    return 'none';
+  })()`,
+  sudoku: `(() => {
+    const panel = document.getElementById('overlay');
+    if (panel) panel.classList.add('show');
+    return panel ? 'shown' : 'none';
+  })()`,
+};
 
 async function pressKey(session, key) {
   const vk = key === 'Escape' ? 27 : 0;
@@ -696,11 +713,20 @@ async function escapeCheck(browser) {
     skip('Escape closes the top panel: games/game-ui.js has no overlay Escape in this tree');
     return;
   }
-  for (const slug of ESCAPE_PAGES) {
+  const index = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const pages = [...new Set([...index.matchAll(/href="games\/([a-z0-9-]+)\.html"/g)].map((m) => m[1]))];
+  for (const slug of pages) {
     const { session, targetId } = await newPage(browser, 1280, 800, false);
     try {
       await load(session, `${ORIGIN}/games/${slug}.html`);
       await sleep(250);
+      if (PANEL_SETUP[slug]) {
+        await evaluate(session, PANEL_SETUP[slug]);
+        await sleep(350);
+        if (slug === 'sudoku') {
+          note('Escape closes the top panel: sudoku panel shown by the harness (it only appears once solved)');
+        }
+      }
       const before = await evaluate(session, OPEN_PANEL);
       if (!before.showing) {
         skip(`Escape closes the top panel: ${slug} opens with no panel`);
